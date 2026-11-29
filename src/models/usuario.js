@@ -23,6 +23,7 @@ const TIPOS_TOKEN = Object.freeze({
 // (lista separada por vírgula), sem alterar o código.
 const DOMINIOS_PADRAO = ['ufla.br', 'estudante.ufla.br'];
 const SENHA_TAMANHO_MINIMO = 8;
+const NOME_TAMANHO_MAXIMO = 100;
 
 function dominiosInstitucionais() {
   const configurados = process.env.DOMINIOS_INSTITUCIONAIS;
@@ -114,6 +115,21 @@ class Usuario {
       );
     }
     erros.push(...validarSenha(senha));
+    return erros;
+  }
+
+  // RF-05: campos que o próprio usuário pode editar no perfil (o papel não está entre eles, RN-02).
+  static validarPerfil({ nome, curso = '', avatarUrl = '' } = {}) {
+    const erros = [];
+    if (typeof nome !== 'string' || nome.trim().length < 2 || nome.trim().length > NOME_TAMANHO_MAXIMO) {
+      erros.push(`O nome deve ter entre 2 e ${NOME_TAMANHO_MAXIMO} caracteres.`);
+    }
+    if (curso && (typeof curso !== 'string' || curso.length > NOME_TAMANHO_MAXIMO)) {
+      erros.push(`O curso deve ter no máximo ${NOME_TAMANHO_MAXIMO} caracteres.`);
+    }
+    if (avatarUrl && !/^https:\/\/\S+$/.test(avatarUrl)) {
+      erros.push('O avatar deve ser um endereço https:// de imagem.');
+    }
     return erros;
   }
 

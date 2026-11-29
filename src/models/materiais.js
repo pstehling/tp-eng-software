@@ -82,7 +82,31 @@ function validarUpload({ tipoMime, tamanhoBytes }, { usuarioId, pastaDestino = n
   return { valido: true };
 }
 
+// RF-11: regras de nome e conteúdo de pastas, arquivos e anotações.
+const NOME_ITEM_TAMANHO_MAXIMO = 120;
+const ANOTACAO_TAMANHO_MAXIMO = 100000; // caracteres
+
+function validarNomeItem(nome) {
+  if (typeof nome !== 'string' || !nome.trim()) return ['Informe um nome.'];
+  if (nome.trim().length > NOME_ITEM_TAMANHO_MAXIMO) {
+    return [`O nome deve ter no máximo ${NOME_ITEM_TAMANHO_MAXIMO} caracteres.`];
+  }
+  if (/[\\/]/.test(nome)) return ['O nome não pode conter "/" nem "\\".'];
+  return [];
+}
+
+function validarAnotacao({ nome, conteudo = '' } = {}) {
+  const erros = validarNomeItem(nome);
+  if (typeof conteudo !== 'string') erros.push('O conteúdo da anotação deve ser texto.');
+  else if (conteudo.length > ANOTACAO_TAMANHO_MAXIMO) {
+    erros.push(`A anotação deve ter no máximo ${ANOTACAO_TAMANHO_MAXIMO} caracteres.`);
+  }
+  return erros;
+}
+
 module.exports = {
+  validarNomeItem,
+  validarAnotacao,
   ItemDoRepositorio,
   Pasta,
   Arquivo,
