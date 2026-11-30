@@ -64,7 +64,9 @@ describe('Comunicação entre frontend, API e serviço externo (app montado)', (
   });
 
   test('o mesmo servidor entrega as páginas do frontend (DA-02)', async () => {
-    for (const pagina of ['/', '/login/index.html', '/cadastro/index.html', '/recuperar-senha/index.html']) {
+    const paginas = ['/', '/login/index.html', '/cadastro/index.html', '/recuperar-senha/index.html',
+      '/inicio.html', '/materias.html', '/questoes.html', '/questao.html', '/materiais.html', '/perfil.html', '/admin.html'];
+    for (const pagina of paginas) {
       const resp = await fetch(`${base}${pagina}`);
       assert.equal(resp.status, 200, pagina);
       assert.match(resp.headers.get('content-type'), /text\/html/, pagina);
