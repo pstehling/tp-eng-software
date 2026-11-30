@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Perfil</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- RF-05 / US-04: ver e editar o perfil e trocar a senha -->
+    <main class="estreito">
+        <h1>Meu perfil</h1>
+        <p id="email"></p>
+        <p><img id="avatar" alt="Foto do perfil" width="96" height="96" hidden></p>
+
+        <form id="form-perfil">
+            <div id="mensagem-perfil" role="status" hidden></div>
+            <label>Nome
+                <input type="text" id="nome" maxlength="100" required>
+            </label>
+            <label>Curso
+                <input type="text" id="curso" maxlength="100" placeholder="ex.: Ciência da Computação">
+            </label>
+            <label>Endereço da foto (https://)
+                <input type="url" id="avatar-url" placeholder="https://...">
+            </label>
+            <button type="submit">Salvar perfil</button>
+        </form>
+
+        <h2>Trocar senha</h2>
+        <form id="form-senha">
+            <div id="mensagem-senha" role="status" hidden></div>
+            <label>Senha atual
+                <input type="password" id="senha-atual" autocomplete="current-password" required>
+            </label>
+            <label>Nova senha (mín. 8 caracteres, com letra e número)
+                <input type="password" id="nova-senha" autocomplete="new-password" minlength="8" required>
+            </label>
+            <button type="submit">Trocar senha</button>
+        </form>
+
+        <p id="area-admin" hidden><a href="/admin.html">Importar questões (administrador)</a></p>
+    </main>
+
+    <script src="/js/sessao.js"></script>
+    <script src="/js/perfil.js"></script>
+</body>
+</html>

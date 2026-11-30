@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Questão</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- RF-09 / US-08: responder, receber a correção, o gabarito e a explicação -->
+    <main>
+        <p><a href="/questoes.html">← Voltar ao banco de questões</a></p>
+        <div id="mensagem" role="alert" hidden></div>
+
+        <form id="form-questao" hidden>
+            <p id="etiquetas"></p>
+            <fieldset>
+                <legend id="enunciado"></legend>
+                <div id="alternativas"></div>
+            </fieldset>
+            <div class="acoes">
+                <button type="submit" id="btn-responder">Responder</button>
+                <!-- RF-10: abre o chat com o contexto desta questão (a IA dá dicas, sem o gabarito) -->
+                <a class="botao botao-secundario" id="link-chat" href="/chat.html">Pedir uma dica à IA</a>
+            </div>
+        </form>
+
+        <section id="correcao" hidden aria-live="polite">
+            <div id="resultado"></div>
+            <h2>Explicação</h2>
+            <p id="explicacao"></p>
+            <div class="acoes">
+                <button type="button" class="botao-secundario" id="btn-de-novo">Tentar de novo</button>
+                <a class="botao botao-secundario" id="link-chat-correcao" href="/chat.html">Tirar dúvida com a IA</a>
+                <a class="botao" href="/questoes.html">Próxima questão</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/sessao.js"></script>
+    <script src="/js/questao.js"></script>
+</body>
+</html>

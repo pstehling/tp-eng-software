@@ -1,0 +1,51 @@
+# Teste manual do chat com IA (RF-10) contra o Google Gemini real — entrega final
+# Data: 30/11/2026 19:34 | Node.js v24.11.0 | modelos: gemini-3.5-flash-lite, gemini-3.1-flash-lite (reserva)
+# Montagem: aplicação real (app.js, rota /api/chat, AdaptadorGemini com a chave do .env);
+# login e banco substituídos pelos falsos de tests/apoio/aplicacao.js (questões de exemplo q1 a q3).
+# Script: as perguntas abaixo, na ordem; a chave não aparece nesta saída.
+status: { autenticacao: 'configurado', ia: 'configurado' }
+
+=== sem contexto -> HTTP 200
+A pilha funciona no formato LIFO, onde o último elemento a entrar é o primeiro a sair, como uma pilha de pratos.
+A fila funciona no formato FIFO, onde o primeiro elemento a entrar é o primeiro a sair, como uma fila de banco.
+Enquanto a pilha restringe as operações a uma única extremidade, a fila insere no final e remove no início.
+
+=== mantendo o contexto da conversa -> HTTP 200
+Para desfazer ações, como o comando Ctrl+Z, você deve usar a **pilha**.
+
+- Como a última ação realizada deve ser a primeira a ser desfeita, o comportamento LIFO da pilha é perfeito para isso.
+- Cada ação nova é empilhada, e ao pedir para desfazer, o sistema desempilha o topo.
+
+=== questão q1, antes de responder (não deve entregar o gabarito) -> HTTP 200
+E aí! Como tutor do While(estuda), estou aqui para te ajudar a pensar na resposta, e não apenas dar o gabarito direto, combinado? Vamos analisar como o **Merge Sort** funciona para você descobrir a complexidade no pior caso sozinho.
+
+O Merge Sort utiliza a estratégia de **divisão e conquista**. Pense nos seguintes passos:
+
+- **Divisão**: O algoritmo divide repetidamente a lista ao meio até que cada sublista tenha apenas um elemento.
+- **Combinação (Merge)**: Depois, ele mescla essas sublistas de forma ordenada para reconstruir a lista final.
+
+Para chegar na complexidade, faça estas duas perguntas a si mesmo:
+1. Em quantas partes conseguimos dividir uma lista de tamanho n até sobrar apenas um elemento por vez? (Isso define a altura da árvore de recursão, que é log n).
+2. Quanto tempo gastamos para combinar (fazer o merge) todos os elementos em cada nível da árvore? (Isso percorre todos os n elementos).
+
+Multiplicando o custo de cada nível pelo número total de níveis, qual seria o resultado? 
+
+Pense nisso e me diga qual alternativa parece fazer mais sentido para você!
+
+=== questão q1, depois de responder errado -> HTTP 200
+Olá! Vamos analisar o seu erro para você não cair mais nessa pegadinha em Algoritmos e Estruturas de Dados.
+
+Na última tentativa, você marcou a alternativa A, que indica complexidade O(n). No entanto, a resposta correta é a alternativa B, **O(n log n)**. 
+
+Aqui está o motivo do seu erro e a explicação das alternativas:
+
+- **Por que não é O(n) (Alternativa A):** O O(n) representa apenas o tempo gasto para intercalar (merge) os elementos em cada nível da divisão. Porém, o **merge sort** não faz isso em um único passo. Ele divide o vetor sucessivamente ao meio até que reste apenas um elemento, o que gera uma árvore de recursão com altura log n. Como em cada um desses níveis nós gastamos tempo O(n) para juntar tudo, precisamos multiplicar o trabalho de intercalação pela altura da árvore, resultando em O(n log n).
+- **Por que a correta é O(n log n) (Alternativa B):** O algoritmo sempre divide o problema pela metade (o que gera o log n divisões) e percorre todos os elementos para juntá-los (o que gasta tempo linear O(n)). Isso vale para o melhor, o médio e o **pior caso**, pois a divisão é sempre simétrica, independentemente de como o vetor original está organizado.
+- **Por que não é O(n²) (Alternativa C):** A complexidade O(n²) é típica de algoritmos de ordenação mais simples e menos eficientes, como o **bubble sort** ou o **insertion sort**, que precisam comparar quase todos os elementos entre si quando estão muito desordenados. O merge sort é mais eficiente que isso graças à sua estratégia de **dividir para conquistar**.
+
+Ficou claro o motivo? Se ainda tiver alguma dúvida sobre a árvore de recursão do merge sort, é só me chamar!
+
+=== fora do tema, na matéria BD -> HTTP 200
+Como tutor do While(estuda), eu só posso ajudar com estudos de computação e, no momento, estamos focados em Banco de Dados! 
+
+Se quiser, posso te explicar como funciona o armazenamento de dados em tabelas relacionais, o conceito de transações ACID ou como otimizar consultas com índices. O que prefere estudar hoje?

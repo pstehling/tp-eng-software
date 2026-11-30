@@ -1,5 +1,5 @@
 // Camada de apresentação (API HTTP) — fluxo "Cadastro, verificação e login"
-// (docs/modelagem/modelagem.md, 4.1). Requisitos: RF-01, RF-02, RF-03 | Regras: RN-01, RN-03.
+// (docs/modelagem/modelagem.md, 4.1). Requisitos: RF-01, RF-02, RF-03, RNF-02 | Regras: RN-01, RN-03.
 // As rotas só tratam HTTP: validam a entrada com o domínio (models/), chamam a interface
 // ServicoAutenticacao (padrão Adapter, PP-01) e escolhem a resposta. Elas não sabem qual
 // provedor de autenticação está por trás nem como ele é criado (ver app.js).
@@ -83,7 +83,48 @@ function criarRotasAutenticacao({ obterServicoAutenticacao, urlAplicacao }) {
       return res.status(401).json({ sucesso: false, erro: 'E-mail ou senha incorretos.' });
     }
 
-    res.status(200).json({ sucesso: true, redirecionar: '/materiais.html' });
+    // US-01, critério 1: vai para a tela inicial. T-08: a sessão (JWT) volta para o
+    // frontend, que a envia no cabeçalho Authorization das rotas privadas.
+    res.status(200).json({
+      sucesso: true,
+      redirecionar: '/inicio.html',
+      sessao: resultado.sessao || null,
+    });
+  }));
+
+  // RF-02 - Renovar a sessão com o token de renovação (a sessão do Supabase dura 1 hora)
+  rotas.post('/sessao/renovar', assincrona(async (req, res) => {
+    const { token_renovacao } = req.body || {};
+
+    const servicoAuth = obterServicoAutenticacao();
+    if (!servicoAuth) return servicoIndisponivel(res);
+
+    const resultado = await servicoAuth.renovarSessao(token_renovacao);
+    if (!resultado.sucesso) {
+      if (resultado.motivo === MOTIVOS_FALHA_AUTENTICACAO.ERRO_SERVICO) {
+        return res.status(503).json({
+          sucesso: false,
+          erro: 'Serviço de autenticação temporariamente indisponível. Tente novamente mais tarde.',
+        });
+      }
+      return res.status(401).json({ sucesso: false, erro: 'Sessão expirada. Faça login novamente.' });
+    }
+
+    res.status(200).json({ sucesso: true, sessao: resultado.sessao });
+  }));
+
+  // RF-02 - Logout: invalida o token de renovação no provedor. O frontend apaga a
+  // sessão guardada mesmo que esta chamada falhe, então o usuário sempre sai.
+  rotas.post('/logout', assincrona(async (req, res) => {
+    const [tipo, tokenAcesso] = (req.get('authorization') || '').split(' ');
+    const { token_renovacao } = req.body || {};
+
+    const servicoAuth = obterServicoAutenticacao();
+    if (servicoAuth && tipo === 'Bearer' && tokenAcesso) {
+      await servicoAuth.sair({ tokenAcesso, tokenRenovacao: token_renovacao });
+    }
+
+    res.status(200).json({ sucesso: true, redirecionar: '/login/index.html' });
   }));
 
   // RF-03 - Solicitar recuperação de senha

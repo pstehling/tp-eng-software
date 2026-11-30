@@ -1,23 +1,28 @@
 sequenceDiagram
     actor E as Estudante
-    participant UI as Frontend
-    participant API as Backend
+    participant UI as Frontend (chat.html)
+    participant API as Backend (rotas/chat.js)
     participant C as ConversaIA
-    participant IA as Serviço de IA
+    participant R as RepositorioQuestoes
+    participant IA as ServicoIA (AdaptadorGemini)
 
-    E->>UI: Solicita ajuda da IA na questão
-    UI->>API: POST /api/conversas {questaoId}
-    API->>C: Cria ConversaIA(contexto={questaoId})
-
-    E->>UI: Digita a dúvida
-    UI->>API: POST /api/conversas/:id/mensagens
-    API->>C: adicionar(USUARIO, texto)
-    API->>IA: Enunciado + historicoParaEnvio()
+    E->>UI: Abre o chat pela questão (?questao=id) e digita a dúvida
+    UI->>API: POST /api/chat {mensagem, historico, questaoId} + JWT
+    API->>C: adicionar() para cada mensagem anterior e a pergunta
+    alt pergunta ou histórico inválido
+        API-->>UI: 400
+    end
+    API->>R: obterQuestao(id) e listarRespostas(usuario)
+    Note over API,R: o gabarito só entra se o estudante já respondeu (RF-09)
+    API->>C: historicoParaEnvio() (10 últimas mensagens)
+    API->>IA: responder(instrucoesDoTutor(questão), histórico)
 
     alt IA responde
-        IA-->>API: Resposta
-        API->>C: adicionar(IA, resposta)
-        API-->>UI: Resposta
-    else Serviço indisponível
-        API-->>UI: Erro amigável + reenviar
+        IA-->>API: {sucesso: true, texto}
+        API-->>UI: 200 {resposta}
+        UI->>UI: guarda pergunta e resposta na conversa da página
+    else indisponível, sem cota ou tempo limite
+        IA-->>API: {sucesso: false, motivo}
+        API-->>UI: 503 {erro amigável, podeReenviar}
+        UI-->>E: Alerta + botão "Reenviar pergunta"
     end

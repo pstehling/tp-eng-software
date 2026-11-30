@@ -196,7 +196,7 @@ describe('Rotas de autenticação com outra implementação da interface (sem Su
     servico.contas.get(ana.email).confirmada = true;
     const { status, dados } = await post('/api/login', ana);
     assert.equal(status, 200);
-    assert.equal(dados.redirecionar, '/materiais.html');
+    assert.equal(dados.redirecionar, '/inicio.html'); // US-01: vai para a tela inicial (RF-04)
   });
 
   test('senha errada recebe mensagem genérica (US-01, critério 2)', async () => {

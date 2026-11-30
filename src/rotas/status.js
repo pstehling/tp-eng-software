@@ -3,16 +3,17 @@
 // publicado (docs/arquitetura/arquitetura.md, seção 7).
 const express = require('express');
 
-function criarRotasStatus({ obterServicoAutenticacao }) {
+function criarRotasStatus({ obterServicoAutenticacao, obterServicoIA = () => null }) {
   const rotas = express.Router();
 
   rotas.get('/status', (req, res) => {
     res.json({
       status: 'ok',
       mensagem: 'Aplicação While(estuda) em execução.',
-      // Indica se o serviço externo de autenticação está configurado (sem expor chaves)
+      // Indica se os serviços externos estão configurados (sem expor chaves)
       servicos: {
         autenticacao: obterServicoAutenticacao() ? 'configurado' : 'nao_configurado',
+        ia: obterServicoIA() ? 'configurado' : 'nao_configurado',
       },
     });
   });

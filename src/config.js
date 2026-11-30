@@ -16,4 +16,11 @@ module.exports = {
     url: process.env.SUPABASE_URL,
     chaveAnonima: process.env.SUPABASE_ANON_KEY,
   },
+  // Chat com IA (RF-10, RN-05): a chave só existe no servidor. Os modelos são tentados em
+  // ordem; o segundo é usado quando o primeiro está sobrecarregado (DA-10).
+  ia: {
+    chaveApi: process.env.GEMINI_API_KEY,
+    modelos: (process.env.GEMINI_MODELOS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite')
+      .split(',').map((modelo) => modelo.trim()).filter(Boolean),
+  },
 };

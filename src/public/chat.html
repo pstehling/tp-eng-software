@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Tirar dúvidas com a IA</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- RF-10 / US-09: conversa com a IA sobre uma matéria ou questão -->
+    <main>
+        <h1>Tirar dúvidas com a IA</h1>
+        <p id="contexto">Pergunte sobre qualquer assunto de computação. Para falar de uma questão ou matéria específica, abra o chat pelo botão na página dela.</p>
+        <div id="aviso-questao" class="mensagem mensagem-info" hidden>
+            Você ainda não respondeu esta questão: a IA vai dar dicas e explicar os conceitos, sem entregar o gabarito.
+        </div>
+
+        <section id="conversa" class="conversa" aria-live="polite" aria-label="Mensagens da conversa"></section>
+
+        <div id="mensagem" role="alert" hidden></div>
+        <div class="acoes" id="acoes-erro" hidden>
+            <button type="button" id="btn-reenviar">Reenviar pergunta</button>
+        </div>
+
+        <form id="form-chat">
+            <label>Sua pergunta
+                <textarea id="pergunta" maxlength="2000" rows="3" required placeholder="ex.: Não entendi a diferença entre pilha e fila"></textarea>
+            </label>
+            <p class="legenda-campo"><span id="contador">0</span>/2000 caracteres · Enter envia, Shift+Enter quebra a linha</p>
+            <div class="acoes">
+                <button type="submit" id="btn-enviar">Enviar</button>
+                <button type="button" class="botao-secundario" id="btn-limpar">Nova conversa</button>
+            </div>
+        </form>
+        <p class="legenda-campo">As respostas são geradas por IA (Google Gemini) e podem conter erros. A conversa não é salva: ela some ao fechar a página.</p>
+    </main>
+
+    <script src="/js/sessao.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+</html>

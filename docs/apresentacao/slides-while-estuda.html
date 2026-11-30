@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>While(estuda) — apresentação final</title>
+<!--
+  Fonte editável dos slides da apresentação final. O PDF (slides-while-estuda.pdf) é gerado
+  imprimindo este arquivo em páginas de 1280 x 720 px (Chrome: Imprimir > Salvar como PDF,
+  margens "Nenhuma", com "Gráficos de plano de fundo" marcado).
+  A ordem acompanha o roteiro do vídeo (roteiro-video.md), que segue a estrutura do regulamento:
+  abertura, documentação, demonstração e encerramento.
+-->
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --escuro: #3B2A1E; --marrom: #5C4033; --texto: #4A3525; --suave: #6D4C41;
+    --bege: #D7CCC8; --fundo: #F8F7F5; --verde: #1B5E20; --vermelho: #B71C1C; --ambar: #8D6E00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; color: var(--texto); background: #ccc; }
+  .slide {
+    width: 1280px; height: 720px; padding: 52px 72px 60px; background: var(--fundo);
+    position: relative; overflow: hidden; page-break-after: always; break-after: page;
+    display: flex; flex-direction: column; margin: 0 auto 24px;
+  }
+  @media print { body { background: none; } .slide { margin: 0; } }
+  .slide::after {
+    content: attr(data-n); position: absolute; right: 40px; bottom: 22px;
+    font-size: 16px; color: var(--suave);
+  }
+  .marca { position: absolute; left: 72px; bottom: 22px; font-family: 'Courier New', monospace; font-size: 16px; color: var(--suave); }
+  .bloco {
+    position: absolute; top: 22px; right: 40px; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--suave); border: 1px solid var(--bege); border-radius: 20px; padding: 4px 12px; background: #fff;
+  }
+  h1 { font-size: 46px; color: var(--escuro); margin-bottom: 8px; }
+  h2 { font-size: 36px; color: var(--escuro); margin-bottom: 24px; padding-bottom: 10px; border-bottom: 4px solid var(--marrom); align-self: flex-start; }
+  h3 { font-size: 22px; color: var(--marrom); margin-bottom: 10px; }
+  p, li { font-size: 21px; line-height: 1.45; }
+  ul { padding-left: 26px; }
+  li { margin-bottom: 8px; }
+  code { font-family: 'Courier New', monospace; font-size: 0.9em; background: #EFEBE9; padding: 1px 5px; border-radius: 4px; }
+  .colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .quatro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .cartao { background: #fff; border: 1px solid var(--bege); border-radius: 10px; padding: 18px 20px; }
+  .cartao p, .cartao li { font-size: 18px; }
+  .cartao h3 { font-size: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 17px; background: #fff; }
+  th, td { border: 1px solid var(--bege); padding: 7px 11px; text-align: left; vertical-align: top; }
+  th { background: var(--marrom); color: #fff; font-weight: bold; }
+  .ok { color: var(--verde); font-weight: bold; }
+  .parcial { color: var(--ambar); font-weight: bold; }
+  .nao { color: var(--vermelho); font-weight: bold; }
+  .colunas > table { align-self: start; }
+  td.id { white-space: nowrap; }
+  .cartao .grande, .grande { font-size: 60px; font-weight: bold; color: var(--marrom); line-height: 1; margin-bottom: 6px; }
+  .legenda { font-size: 16px; color: var(--suave); }
+  .capa { background: var(--marrom); color: #fff; justify-content: center; }
+  .capa h1 { color: #fff; font-size: 72px; font-family: 'Courier New', monospace; }
+  .capa p { color: var(--bege); }
+  .capa .marca, .capa .bloco { display: none; }
+  .capa::after { color: var(--bege); }
+  .camadas { display: flex; flex-direction: column; gap: 12px; }
+  .camada { border-radius: 10px; padding: 14px 18px; color: #fff; }
+  .camada strong { display: block; font-size: 20px; margin-bottom: 4px; }
+  .camada span { font-size: 17px; }
+  .camada code { background: rgba(255,255,255,.18); color: #fff; }
+  .c1 { background: #8D6E63; } .c2 { background: var(--marrom); } .c3 { background: var(--escuro); }
+  .seta { text-align: center; font-size: 20px; color: var(--suave); line-height: 1; }
+  img.diagrama { max-width: 100%; max-height: 470px; border: 1px solid var(--bege); border-radius: 8px; background: #fff; }
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .passo { background: #fff; border: 2px solid var(--marrom); border-radius: 10px; padding: 10px 14px; }
+  .passo b { display: block; font-size: 18px; color: var(--escuro); margin-bottom: 4px; }
+  .passo span { display: block; font-size: 15px; color: var(--suave); line-height: 1.35; }
+  .passo em { font-style: normal; font-weight: bold; color: var(--marrom); }
+  .barra { display: flex; height: 46px; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; font-size: 18px; font-weight: bold; color: #fff; }
+  .barra div { display: flex; align-items: center; justify-content: center; }
+  .trilha { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: 8px; }
+  .trilha div { background: #fff; border: 2px solid var(--marrom); border-radius: 10px; padding: 10px 12px; font-size: 16px; text-align: center; flex: 1; }
+  .trilha div b { display: block; font-size: 14px; color: var(--suave); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .trilha span { color: var(--suave); font-size: 22px; }
+</style>
+</head>
+<body>
+
+<!-- ============ BLOCO 1 — ABERTURA ============ -->
+
+<section class="slide capa" data-n="1">
+  <h1>While(estuda)</h1>
+  <p style="font-size:28px; margin-bottom:40px;">Plataforma web de estudos para estudantes de computação da UFLA</p>
+  <p>Pedro Stehling Mendes · Gabriel Soares Carvalho · Isadora Rocha Brito ·<br>João Vitor Maximiliom Vieira · Gabriel Rocha de Almeida</p>
+  <p style="margin-top:28px;">Engenharia de Software — 2026/2 · Prof. Johnatan Oliveira</p>
+  <p style="margin-top:8px;">github.com/pstehling/tp-eng-software · tag <code style="background:#4A3525;color:#fff;">versao-final</code></p>
+</section>
+
+<section class="slide" data-n="2">
+  <span class="bloco">Abertura</span>
+  <h2>Problema, solução e objetivo</h2>
+  <div class="colunas">
+    <div>
+      <h3>O problema</h3>
+      <ul>
+        <li>Questões de computação espalhadas e sem organização por matéria</li>
+        <li>Resumos, listas e anotações divididos entre cadernos, arquivos e aplicativos</li>
+        <li>Tempo de estudo gasto procurando material</li>
+      </ul>
+    </div>
+    <div>
+      <h3>A solução</h3>
+      <ul>
+        <li>Banco de questões por matéria, tópico e dificuldade, com correção e explicação na hora</li>
+        <li>Progresso de estudo na tela inicial</li>
+        <li>Chat com IA que tira dúvidas sobre a questão ou a matéria</li>
+        <li>Espaço privado para pastas, arquivos e anotações</li>
+        <li>Acesso só com e-mail institucional da UFLA</li>
+      </ul>
+    </div>
+  </div>
+  <p class="cartao" style="font-size:20px;"><strong>Objetivo:</strong> reunir num só lugar a prática de questões e os materiais de estudo das matérias de computação.</p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<!-- ============ BLOCO 2 — DOCUMENTAÇÃO ============ -->
+
+<section class="slide" data-n="3">
+  <span class="bloco">Documentação</span>
+  <h2>Organização do repositório</h2>
+  <table>
+    <tr><th>Pasta / arquivo</th><th>Conteúdo</th><th>Sprint</th></tr>
+    <tr><td><code>README.md</code></td><td>Equipe, links, funcionalidades e como executar</td><td>todas</td></tr>
+    <tr><td><code>src/</code></td><td>Aplicação: <code>models/</code> (domínio), <code>servicos/</code>, <code>rotas/</code>, <code>public/</code> (telas), <code>banco/</code> (SQL)</td><td>3 a final</td></tr>
+    <tr><td><code>tests/</code></td><td>132 testes automatizados com <code>node:test</code></td><td>1 a final</td></tr>
+    <tr><td><code>docs/visao-geral.md</code>, <code>docs/backlog-produto.md</code></td><td>Visão do produto e Product Backlog</td><td>1</td></tr>
+    <tr><td><code>docs/requisitos/</code> · <code>docs/modelagem/</code></td><td>Requisitos e histórias · 7 diagramas UML</td><td>2 · 3</td></tr>
+    <tr><td><code>docs/projeto/</code> · <code>docs/padroes/</code> · <code>docs/arquitetura/</code></td><td>Decisões de projeto · padrão Adapter · arquitetura</td><td>4 · 5 · 6</td></tr>
+    <tr><td><code>docs/testes/</code> · <code>docs/evidencias/</code></td><td>Plano de testes e resultados das execuções</td><td>7 e 8</td></tr>
+    <tr><td><code>docs/rastreabilidade.md</code> · <code>docs/sprints/</code></td><td>Matriz de rastreabilidade · registro das 8 sprints</td><td>todas</td></tr>
+  </table>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="4">
+  <span class="bloco">Documentação</span>
+  <h2>Product Backlog e GitHub Project</h2>
+  <div class="colunas" style="grid-template-columns: 1.1fr 1fr;">
+    <div>
+      <ul>
+        <li>Backlog em <code>docs/backlog-produto.md</code>, com prioridade, sprint, responsável e situação</li>
+        <li>Cada item virou Issue no GitHub Project: <code>github.com/users/pstehling/projects/2</code></li>
+        <li>Histórias de usuário US-01 a US-10 → Issues #1 a #10</li>
+        <li>Tarefas técnicas T-01 a T-15 → Issues e PRs ligados aos commits</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>Item</th><th>O que entregou</th><th>Situação</th></tr>
+        <tr><td>T-05</td><td>Padrão Adapter na autenticação</td><td class="ok">Concluído</td></tr>
+        <tr><td>T-06</td><td>Correção do defeito de login (503)</td><td class="ok">Concluído</td></tr>
+        <tr><td>T-08</td><td>Rotas privadas com JWT</td><td class="ok">Concluído</td></tr>
+        <tr><td>T-09</td><td>Persistência no Supabase</td><td class="ok">Concluído</td></tr>
+        <tr><td>T-13</td><td>Funcionalidades de estudo</td><td class="ok">Concluído</td></tr>
+        <tr><td>T-15</td><td>Chat com IA (Google Gemini)</td><td class="ok">Concluído</td></tr>
+        <tr><td>T-10</td><td>Publicação no Render</td><td class="nao">Não feito</td></tr>
+      </table>
+    </div>
+  </div>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="5">
+  <span class="bloco">Documentação</span>
+  <h2>Requisitos prioritários</h2>
+  <div class="colunas" style="grid-template-columns: 1.35fr 1fr;">
+    <table>
+      <tr><th>ID</th><th>Requisito</th><th>Prioridade</th></tr>
+      <tr><td class="id">RF-01 a RF-03</td><td>Cadastro institucional, login/logout, verificação e recuperação de conta</td><td>Alta</td></tr>
+      <tr><td class="id">RF-04</td><td>Tela inicial com progresso</td><td>Alta</td></tr>
+      <tr><td class="id">RF-06, RF-07</td><td>Matérias e banco de questões com filtros</td><td>Alta</td></tr>
+      <tr><td class="id">RF-08</td><td>Povoamento do banco de questões (admin)</td><td>Alta</td></tr>
+      <tr><td class="id">RF-09</td><td>Resolução com correção e explicação</td><td>Alta</td></tr>
+      <tr><td class="id">RF-11</td><td>Materiais próprios: pastas, arquivos, anotações</td><td>Alta</td></tr>
+      <tr><td class="id">RF-05, RF-10</td><td>Perfil · chat com IA</td><td>Média</td></tr>
+    </table>
+    <div>
+      <div class="cartao" style="margin-bottom:16px;">
+        <h3>15 requisitos</h3>
+        <p>11 funcionais (RF) e 4 não funcionais (RNF): responsividade, segurança, desempenho e limite de upload</p>
+      </div>
+      <div class="cartao">
+        <h3>Regras de negócio</h3>
+        <p>RN-01 só e-mail da UFLA · RN-02 só o admin insere questões · RN-03 conta precisa ser confirmada · RN-04 materiais são privados</p>
+      </div>
+    </div>
+  </div>
+  <p class="legenda" style="margin-top:12px;"><code>docs/requisitos/requisitos.md</code> — com histórias de usuário e critérios de aceitação</p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="6">
+  <span class="bloco">Documentação</span>
+  <h2>Modelagem: do diagrama ao código</h2>
+  <div class="colunas" style="grid-template-columns: 1.5fr 1fr;">
+    <div><img class="diagrama" src="../modelagem/imagens/04-sequencia-resolver-questao.png" alt="Diagrama de sequência Resolver questão"></div>
+    <div>
+      <ul>
+        <li>7 diagramas: casos de uso, classes, 3 de sequência, atividade e estados</li>
+        <li>Classes do domínio em <code>src/models/</code>, testadas sem servidor</li>
+        <li>Ao lado: resolver uma questão. As rotas <code>GET /api/questoes</code> e <code>POST /api/questoes/:id/respostas</code> foram implementadas como no diagrama</li>
+        <li>Diagramas 03 e 04 atualizados na entrega final</li>
+      </ul>
+    </div>
+  </div>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="7">
+  <span class="bloco">Documentação</span>
+  <h2>Decisões de projeto e padrão Adapter</h2>
+  <div class="colunas">
+    <div>
+      <h3>Decisões de projeto</h3>
+      <ul>
+        <li><strong>DP-01</strong> — regras em classes de domínio puras, sem depender de banco ou HTTP</li>
+        <li><strong>DP-02</strong> — validar no domínio antes de chamar o Supabase</li>
+        <li><strong>DP-03</strong> — a própria <code>Questao</code> se corrige</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Padrão Adapter (PP-01)</h3>
+      <ul>
+        <li>Problema: as rotas dependiam do SDK do Supabase e do texto em inglês dos erros</li>
+        <li>Solução: interfaces do domínio (<code>ServicoAutenticacao</code>, repositórios) + um adaptador; só ele conhece o Supabase</li>
+        <li>Reaproveitado para os dados (Supabase) e para a IA (Gemini)</li>
+        <li>Consequência: os testes usam implementações falsas, sem rede</li>
+      </ul>
+    </div>
+  </div>
+  <p class="legenda"><code>docs/projeto/decisoes-de-projeto.md</code> · <code>docs/padroes/padroes-de-projeto.md</code> (Issue #21, PR #29)</p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="8">
+  <span class="bloco">Documentação</span>
+  <h2>Arquitetura: cliente/servidor em três camadas</h2>
+  <div class="colunas" style="grid-template-columns: 1fr 1.1fr;">
+    <div class="camadas">
+      <div class="camada c1"><strong>Interface — navegador</strong><span>páginas HTML/CSS/JS em <code>src/public/</code>; só chamam <code>/api</code></span></div>
+      <div class="seta">↓ HTTP + JWT</div>
+      <div class="camada c2"><strong>Lógica — Node.js / Express</strong><span>rotas → domínio → interfaces de serviço</span></div>
+      <div class="seta">↓ HTTPS: token do usuário (Supabase) · chave só no servidor (Gemini)</div>
+      <div class="camada c3"><strong>Serviços externos</strong><span>Supabase (Auth, PostgreSQL com RLS, Storage) e Google Gemini (IA)</span></div>
+    </div>
+    <div>
+      <ul>
+        <li><strong>DA-01</strong> monolito em camadas (um time, um deploy)</li>
+        <li><strong>DA-03/04</strong> chaves só no servidor, em variáveis de ambiente</li>
+        <li><strong>DA-06</strong> regras entre camadas verificadas por teste</li>
+        <li><strong>DA-07</strong> dados no Supabase; privacidade garantida também pelo banco (RLS)</li>
+        <li><strong>DA-09</strong> sessão por JWT, conferida em toda rota privada</li>
+        <li><strong>DA-10</strong> chat com IA atrás de um adaptador, com modelo de reserva</li>
+      </ul>
+    </div>
+  </div>
+  <p class="legenda"><code>docs/arquitetura/arquitetura.md</code> — decisões DA-01 a DA-10, riscos e API completa</p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="9">
+  <span class="bloco">Documentação</span>
+  <h2>Matriz de rastreabilidade</h2>
+  <p style="margin-bottom:6px;">Cada requisito ligado à história, ao modelo, à decisão, ao código e ao teste. Exemplo do RF-09:</p>
+  <div class="trilha" style="margin-bottom:26px;">
+    <div><b>História</b>US-08 · Issue #8</div><span>→</span>
+    <div><b>Modelo</b><code>Questao.corrigir</code></div><span>→</span>
+    <div><b>Decisão</b>DP-03 · DA-07</div><span>→</span>
+    <div><b>Código</b><code>rotas/questoes.js</code></div><span>→</span>
+    <div><b>Teste</b>CT-15 · CT-22</div><span>→</span>
+    <div><b>Situação</b><span class="ok" style="font-size:16px;">Implementado</span></div>
+  </div>
+  <table>
+    <tr><th>Requisito</th><th>Código</th><th>Testes</th><th>Situação</th></tr>
+    <tr><td>RF-02 login e sessão</td><td><code>rotas/autenticacao.js</code>, <code>rotas/autenticar.js</code></td><td>CT-04 a CT-07, CT-18, CT-19</td><td class="ok">Implementado</td></tr>
+    <tr><td>RF-07 filtros</td><td><code>rotas/questoes.js</code>, <code>adaptador-supabase-dados.js</code></td><td>CT-21, CT-31</td><td class="ok">Implementado</td></tr>
+    <tr><td>RF-11 materiais</td><td><code>models/materiais.js</code>, <code>rotas/materiais.js</code></td><td>CT-28 a CT-30</td><td class="ok">Implementado</td></tr>
+    <tr><td>RF-10 chat com IA</td><td><code>rotas/chat.js</code>, <code>adaptador-gemini.js</code></td><td>CT-32 a CT-35</td><td class="ok">Implementado</td></tr>
+  </table>
+  <p class="legenda" style="margin-top:10px;"><code>docs/rastreabilidade.md</code></p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="10">
+  <span class="bloco">Documentação</span>
+  <h2>Plano e resultados dos testes</h2>
+  <div class="tres" style="margin-bottom:24px;">
+    <div class="cartao"><p class="grande">132</p><p>testes automatizados, todos aprovados (<code>pass 132, fail 0</code>)</p></div>
+    <div class="cartao"><p class="grande">35</p><p>casos de teste do plano (CT-01 a CT-35), cada um ligado a requisitos</p></div>
+    <div class="cartao"><p class="grande">7</p><p>problemas corrigidos e retestados: T-06 (falha de rede virava "senha errada"), 2 da revisão final e 4 do teste do chat</p></div>
+  </div>
+  <ul>
+    <li>Níveis: domínio, adaptadores, rotas HTTP e regras de arquitetura, com <code>node:test</code></li>
+    <li>Sem rede: Supabase e Gemini substituídos por implementações falsas; o chat também foi testado com o Gemini real</li>
+    <li>Não executados: auditoria Lighthouse (RNF-01) e teste de carga (RNF-03)</li>
+  </ul>
+  <p class="legenda" style="margin-top:6px;"><code>docs/testes/plano-de-testes.md</code> · <code>docs/testes/evidencias-testes.md</code> · <code>docs/evidencias/entrega-final-testes.txt</code></p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="11">
+  <span class="bloco">Documentação</span>
+  <h2>Evolução em 8 sprints (Scrum)</h2>
+  <table>
+    <tr><th>Sprint</th><th>Entrega central</th><th>Testes</th></tr>
+    <tr><td>1–2</td><td>Problema, visão, backlog (Issues #1–#10) e requisitos</td><td>1</td></tr>
+    <tr><td>3</td><td>Modelagem, modelos de domínio e fluxo de conta (PR #15, #20)</td><td>33</td></tr>
+    <tr><td>4</td><td>Protótipo no Figma</td><td>33</td></tr>
+    <tr><td>5</td><td>Padrão Adapter na autenticação (Issue #21, PR #29)</td><td>45</td></tr>
+    <tr><td>6</td><td>Arquitetura e reorganização em camadas (Issues #23–#27)</td><td>58</td></tr>
+    <tr><td>7</td><td>Plano de testes CT-01 a CT-15; defeito T-06 corrigido</td><td>60</td></tr>
+    <tr><td>8</td><td>Validação final; <code>.env</code> retirado do git</td><td>60</td></tr>
+    <tr><td>Final</td><td>JWT, questões, perfil, materiais, importação e chat com IA (CT-16 a CT-35)</td><td>132</td></tr>
+  </table>
+  <p class="legenda" style="margin-top:10px;"><code>docs/sprints/sprint-01.md</code> a <code>sprint-08.md</code> · uma tag por sprint (<code>sprint-01</code> a <code>sprint-08</code>)</p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<!-- ============ BLOCO 3 — DEMONSTRAÇÃO ============ -->
+
+<section class="slide" data-n="12">
+  <span class="bloco">Demonstração</span>
+  <h2>Demonstração: o que vamos executar</h2>
+  <div class="passos">
+    <div class="passo"><b>1. Cadastro</b><span><em>RF-01, RN-01</em><br>e-mail de fora recusado; conta UFLA criada e pendente<br>CT-01, CT-02, CT-04</span></div>
+    <div class="passo"><b>2. Login e início</b><span><em>RF-02, RF-04</em><br>sessão por JWT; progresso por matéria<br>CT-16, CT-18, CT-23</span></div>
+    <div class="passo"><b>3. Matérias e filtros</b><span><em>RF-06, RF-07</em><br>matéria, tópico, dificuldade e palavra-chave<br>CT-20, CT-21, CT-31</span></div>
+    <div class="passo"><b>4. Resolver questão</b><span><em>RF-09</em><br>correção, gabarito e explicação na hora<br>CT-22</span></div>
+    <div class="passo"><b>5. Chat com IA</b><span><em>RF-10, RN-05</em><br>dica sem gabarito; depois da resposta, explica o erro<br>CT-32 a CT-35</span></div>
+    <div class="passo"><b>6. Meus materiais</b><span><em>RF-11, RNF-04</em><br>pasta, PDF, anotação; outro formato recusado; outra conta não vê<br>CT-28 a CT-30</span></div>
+    <div class="passo"><b>7. Perfil</b><span><em>RF-05</em><br>editar curso; troca de senha pede a atual<br>CT-26, CT-27</span></div>
+    <div class="passo"><b>8. Importação (admin)</b><span><em>RF-08, RN-02</em><br>aluno recebe acesso negado; admin importa JSON com relatório<br>CT-24, CT-25</span></div>
+    <div class="passo"><b>9. Testes</b><span><em>todos</em><br><code>npm test</code>: 132 aprovados<br>evidências</span></div>
+  </div>
+  <p style="margin-top:16px;">Versão da tag <code>versao-final</code>, executada localmente com <code>npm start</code> → <code>http://localhost:3000</code></p>
+  <p class="legenda" style="margin-top:6px;">Dados: 5 matérias, 10 tópicos e 30 questões de <code>src/banco/dados-iniciais.sql</code>; duas contas institucionais (uma ADMIN)</p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<!-- ============ BLOCO 4 — ENCERRAMENTO ============ -->
+
+<section class="slide" data-n="13">
+  <span class="bloco">Encerramento</span>
+  <h2>Resultados: situação dos requisitos</h2>
+  <div class="barra">
+    <div style="flex:12; background: var(--verde);">12 atendidos</div>
+    <div style="flex:3; background: var(--ambar);">3 parciais</div>
+  </div>
+  <table>
+    <tr><th>Requisito</th><th>Situação</th><th>Justificativa</th></tr>
+    <tr><td>RF-01 a RF-07, RF-09, RF-11, RNF-02, RNF-04</td><td class="ok">Atendidos</td><td>Implementados e cobertos pelos casos de teste</td></tr>
+    <tr><td>RF-10 chat com IA</td><td class="ok">Atendido</td><td>Implementado no último dia (30/11) com o Google Gemini; testes automatizados e teste com a IA real</td></tr>
+    <tr><td>RF-08 importação de questões</td><td class="parcial">Parcial</td><td>Só JSON; sem CSV nem cadastro manual pela tela</td></tr>
+    <tr><td>RNF-01 responsividade e acessibilidade</td><td class="parcial">Parcial</td><td>Layout responsivo; auditoria Lighthouse não executada</td></tr>
+    <tr><td>RNF-03 desempenho</td><td class="parcial">Parcial</td><td>Filtro no banco com índices; sem teste de carga</td></tr>
+  </table>
+  <p class="legenda" style="margin-top:10px;">Nenhum requisito ficou sem atender · <code>docs/testes/evidencias-testes.md</code>, seções 8.4 e 9</p>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="14">
+  <span class="bloco">Encerramento</span>
+  <h2>Limitações e próximos passos</h2>
+  <div class="colunas">
+    <div>
+      <h3>Limitações conhecidas</h3>
+      <ul>
+        <li>Conversa com a IA não é salva entre visitas e depende da cota do Gemini</li>
+        <li>Importação de questões só por JSON</li>
+        <li>Foto de perfil só por endereço (sem upload)</li>
+        <li>Aplicação não publicada: roda localmente</li>
+        <li>Sem auditoria de acessibilidade nem teste de carga</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Próximos passos</h3>
+      <ul>
+        <li>Publicar no Render (DA-08, T-10)</li>
+        <li>Guardar o histórico das conversas com a IA</li>
+        <li>Importação por CSV e cadastro de questões pela tela</li>
+        <li>Lighthouse e teste de carga da listagem de questões</li>
+      </ul>
+    </div>
+  </div>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide" data-n="15">
+  <span class="bloco">Encerramento</span>
+  <h2>Uso de inteligência artificial</h2>
+  <div class="colunas">
+    <div>
+      <h3>Onde e como foi usada</h3>
+      <ul>
+        <li>Registro completo em <code>docs/uso-de-ia.md</code>: ferramentas, etapas e trechos em que a IA foi usada</li>
+        <li>O que foi aproveitado e o que foi descartado ou corrigido pelo grupo</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Como o grupo validou</h3>
+      <ul>
+        <li>Todo código entrou com testes automatizados (<code>npm test</code>)</li>
+        <li>Regras entre camadas verificadas a cada execução (DA-06), contra a "bola de lama" acelerada por IA</li>
+        <li>Revisão do grupo nos PRs e conferência dos documentos</li>
+      </ul>
+    </div>
+  </div>
+  <span class="marca">While(estuda)</span>
+</section>
+
+<section class="slide capa" data-n="16">
+  <h1>Obrigado!</h1>
+  <p style="font-size:26px; margin-bottom:34px;">While(estuda) — Engenharia de Software 2026/2</p>
+  <p>Repositório: github.com/pstehling/tp-eng-software · tag <code style="background:#4A3525;color:#fff;">versao-final</code></p>
+  <p style="margin-top:8px;">GitHub Project: github.com/users/pstehling/projects/2</p>
+  <p style="margin-top:8px;">Slides: <code style="background:#4A3525;color:#fff;">docs/apresentacao/slides-while-estuda.pdf</code></p>
+</section>
+
+</body>
+</html>

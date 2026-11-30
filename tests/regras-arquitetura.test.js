@@ -90,6 +90,12 @@ describe('Regras de dependência entre camadas', () => {
     assert.deepEqual(quemImportaAdaptador, ['app.js']);
   });
 
+  test('só app.js escolhe o adaptador de IA; a rota do chat conhece só a interface ServicoIA (RN-05)', () => {
+    const quemImportaGemini = BACKEND.filter((a) => dependencias(a).some((d) => d.includes('adaptador-gemini')));
+    assert.deepEqual(quemImportaGemini, ['app.js']);
+    assert.ok(dependencias(path.join('rotas', 'chat.js')).includes('../servicos/servico-ia'));
+  });
+
   test('variáveis de ambiente só são lidas em config.js (exceção documentada: RN-01 em models/usuario.js)', () => {
     const excecoes = [path.join('models', 'usuario.js')];
     const leitores = BACKEND.filter((a) => /process\.env|dotenv/.test(ler(a)) && !excecoes.includes(a));
@@ -109,6 +115,8 @@ describe('Fronteira entre cliente e servidor', () => {
     for (const arquivo of frontend) {
       const conteudo = ler(arquivo);
       assert.doesNotMatch(conteudo, /supabase|SUPABASE_|eyJhbGci/i, arquivo);
+      // RN-05: nada do provedor de IA nem da chave dele chega ao navegador
+      assert.doesNotMatch(conteudo, /GEMINI_API_KEY|generativelanguage|x-goog-api-key|AIza/, arquivo);
       for (const [, url] of conteudo.matchAll(/fetch\(\s*['"`]([^'"`]+)['"`]/g)) {
         assert.match(url, /^\/api\//, `${arquivo} chama ${url}`);
       }

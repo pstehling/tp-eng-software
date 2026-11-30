@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Importar questões</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- RF-08 / US-07: importação em lote (JSON) por administrador. A permissão (RN-02)
+         é conferida no servidor; esta página só envia o arquivo e mostra o relatório. -->
+    <main>
+        <h1>Importar questões</h1>
+        <p>Envie um arquivo JSON com uma lista de questões. O formato está em
+            <code>src/banco/exemplo-importacao.json</code>, no repositório.</p>
+
+        <form id="form-importar" class="em-linha">
+            <label>Arquivo JSON
+                <input type="file" id="arquivo" accept=".json,application/json" required>
+            </label>
+            <button type="submit">Importar</button>
+        </form>
+
+        <div id="mensagem" role="status" hidden></div>
+        <ul id="rejeitadas" class="lista-simples"></ul>
+    </main>
+
+    <script src="/js/sessao.js"></script>
+    <script>
+        exigirLogin();
+        montarMenu();
+
+        document.getElementById('form-importar').addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+            const mensagem = document.getElementById('mensagem');
+            const lista = document.getElementById('rejeitadas');
+            lista.replaceChildren();
+
+            let questoes;
+            try {
+                questoes = JSON.parse(await document.getElementById('arquivo').files[0].text());
+            } catch (erro) {
+                return mostrarMensagem(mensagem, 'O arquivo não é um JSON válido.');
+            }
+
+            const { status, dados } = await api('/api/admin/questoes', { method: 'POST', corpo: questoes });
+            if (!dados.relatorio) return mostrarMensagem(mensagem, dados.erro);
+
+            // US-07, critério 1: relatório do processamento
+            const { recebidas, incluidas, rejeitadas } = dados.relatorio;
+            mostrarMensagem(mensagem, `${incluidas} de ${recebidas} questões incluídas.`, status === 201 ? 'sucesso' : 'erro');
+            lista.replaceChildren(...rejeitadas.map((r) =>
+                el('li', {}, `Questão ${r.indice + 1}: ${r.erros.join(' ')}`)));
+        });
+    </script>
+</body>
+</html>

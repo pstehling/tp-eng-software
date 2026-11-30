@@ -19,16 +19,16 @@ Os requisitos do **While(estuda)** foram identificados e consolidados por meio d
 | ID | Nome | Descrição verificável | Prioridade | História/Issue | Situação final |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | RF-01 | Cadastro com e-mail institucional | O sistema deve permitir que o estudante se cadastre informando nome, e-mail institucional e senha válida. | Alta | \#02 | Implementado |
-| RF-02 | Autenticação e Sessão Persistente | O sistema deve permitir que o estudante realize login e logout com e-mail e senha, mantendo a sessão autenticada. | Alta | \#01 | Implementado parcialmente (login implementado; logout ainda não) |
+| RF-02 | Autenticação e Sessão Persistente | O sistema deve permitir que o estudante realize login e logout com e-mail e senha, mantendo a sessão autenticada. | Alta | \#01 | Implementado (login, sessão renovada automaticamente e logout — entrega final, T-08) |
 | RF-03 | Verificação e Recuperação de Conta | O sistema deve enviar e-mail de verificação para novos cadastros e permitir a recuperação de senha via link temporário. | Alta | \#02 | Implementado |
-| RF-04 | Tela Inicial do Usuário | O sistema deve exibir um painel com saudações, progresso de estudos, atalhos rápidos e materiais acessados recentemente. | Alta | \#03 | Planejado |
-| RF-05 | Gestão de Perfil | O sistema deve permitir que o usuário visualize e edite suas informações de perfil, avatar, curso e senha. | Média | \#04 | Planejado |
-| RF-06 | Listagem e Detalhes de Matérias | O sistema deve apresentar a lista de disciplinas de computação com contagem de questões e tópicos associados. | Alta | \#05 | Planejado |
-| RF-07 | Banco de Questões com Filtros | O sistema deve permitir a busca e filtragem de questões combinando matéria, assunto, palavra-chave e dificuldade. | Alta | \#06 | Planejado |
-| RF-08 | Povoamento do Banco de Questões | O sistema deve permitir que administradores realizem o cadastro manual ou importação em lote (JSON/CSV) de questões. | Alta | \#07 | Planejado |
-| RF-09 | Resolução e Explicação de Questão | O sistema deve permitir ao estudante responder questões, receber correção instantânea, gabarito e histórico. | Alta | \#08 | Planejado |
-| RF-10 | Chat com IA Contextualizado | O sistema deve disponibilizar uma interface de chat onde o assistente de IA responde dúvidas mantendo o contexto da matéria/questão. | Média | \#09 | Planejado |
-| RF-11 | Organização de Materiais Próprios | O sistema deve permitir ao usuário criar pastas, subir arquivos (PDF, imagens) e criar anotações de estudo. | Alta | \#10 | Planejado |
+| RF-04 | Tela Inicial do Usuário | O sistema deve exibir um painel com saudações, progresso de estudos, atalhos rápidos e materiais acessados recentemente. | Alta | \#03 | Implementado (`/inicio.html`: saudação, progresso geral e por matéria, atalhos, materiais recentes e guia de primeiros passos) |
+| RF-05 | Gestão de Perfil | O sistema deve permitir que o usuário visualize e edite suas informações de perfil, avatar, curso e senha. | Média | \#04 | Implementado (nome, curso, avatar por endereço https e troca de senha; não há envio de imagem de avatar) |
+| RF-06 | Listagem e Detalhes de Matérias | O sistema deve apresentar a lista de disciplinas de computação com contagem de questões e tópicos associados. | Alta | \#05 | Implementado (`/materias.html`) |
+| RF-07 | Banco de Questões com Filtros | O sistema deve permitir a busca e filtragem de questões combinando matéria, assunto, palavra-chave e dificuldade. | Alta | \#06 | Implementado (`/questoes.html`: matéria, tópico, dificuldade e palavra-chave; "assunto" corresponde ao tópico) |
+| RF-08 | Povoamento do Banco de Questões | O sistema deve permitir que administradores realizem o cadastro manual ou importação em lote (JSON/CSV) de questões. | Alta | \#07 | Implementado parcialmente (importação em lote por JSON em `/admin.html`; CSV e cadastro manual pela tela não implementados) |
+| RF-09 | Resolução e Explicação de Questão | O sistema deve permitir ao estudante responder questões, receber correção instantânea, gabarito e histórico. | Alta | \#08 | Implementado (`/questao.html`: correção, gabarito, explicação e histórico) |
+| RF-10 | Chat com IA Contextualizado | O sistema deve disponibilizar uma interface de chat onde o assistente de IA responde dúvidas mantendo o contexto da matéria/questão. | Média | \#09 | Implementado (`/chat.html`, `POST /api/chat`; Google Gemini acessado só pelo servidor — RN-05, DA-10). Contexto da questão ou da matéria; o gabarito só entra na conversa depois que o estudante responde. A conversa não é salva entre visitas |
+| RF-11 | Organização de Materiais Próprios | O sistema deve permitir ao usuário criar pastas, subir arquivos (PDF, imagens) e criar anotações de estudo. | Alta | \#10 | Implementado (`/materiais.html`: pastas, upload de PDF/PNG/JPG/TXT e anotações) |
 
 ## **4\. Requisitos não funcionais**
 
@@ -39,16 +39,16 @@ Os requisitos do **While(estuda)** foram identificados e consolidados por meio d
 | RNF-03 | Desempenho | Consultas e filtragens na listagem de questões e matérias devem responder em no máximo $2,0\\text{s}$ sob uso normal. | Execução de testes automatizados de carga e tempo de resposta na API. | \#03, \#05, \#06, \#09 |
 | RNF-04 | Armazenamento | O upload de arquivos pessoais deve aceitar formatos PDF, PNG, JPG e TXT, aplicando o limite máximo de 50 MB por arquivo. | Validação via middleware de backend durante tentativas de envio de arquivos variados e acima do limite. | \#10 |
 
-### 4.1 Relação com a arquitetura (atualização da Sprint 6)
+### 4.1 Relação com a arquitetura (atualizada na entrega final)
 
-O texto dos requisitos acima não foi alterado. Esta tabela registra como cada RNF é atendido pela arquitetura e a situação verificada na Sprint 6. Detalhes em [`docs/arquitetura/arquitetura.md`](../arquitetura/arquitetura.md), seções 5 e 7.
+O texto dos requisitos acima não foi alterado. Esta tabela registra como cada RNF é atendido pela arquitetura e a situação verificada na entrega final (a situação da Sprint 6 está no histórico do git, tag `sprint-06`). Detalhes em [`docs/arquitetura/arquitetura.md`](../arquitetura/arquitetura.md), seções 5 e 7.
 
 | ID | Decisão arquitetural | Situação na Sprint 6 |
 | :---- | :---- | :---- |
-| RNF-01 | DA-02 — frontend HTML/CSS servido pelo próprio backend | Parcial: responsividade e acessibilidade ainda não auditadas (Lighthouse previsto para a Sprint 7). |
-| RNF-02 | DA-03 — Supabase Auth acessado só pelo backend; DA-04 — segredos em variáveis de ambiente; DA-06 — teste garante que o frontend não contém chaves nem acessa o Supabase | Parcial: o hash da senha é feito pelo Supabase Auth (bcrypt). A proteção de rotas privadas por JWT **ainda não existe** (débito T-08 no backlog). |
-| RNF-03 | DA-01 — monolito em camadas, sem chamadas de rede internas | Ainda não verificável: a listagem de questões não foi implementada. |
-| RNF-04 | Regra no domínio (`validarUpload`); a rota de upload será um módulo em `src/rotas/` | Parcial: regra implementada e testada; rota e armazenamento pendentes. |
+| RNF-01 | DA-02 — frontend HTML/CSS servido pelo próprio backend | Parcial: layout fluido, ajuste para telas abaixo de 600 px, foco visível e rótulos nos campos; auditoria Lighthouse não executada. |
+| RNF-02 | DA-03 — Supabase Auth acessado só pelo backend; DA-04 — segredos em variáveis de ambiente; DA-06 — teste garante que o frontend não contém chaves nem acessa o Supabase | Atendido: hash pelo Supabase Auth (bcrypt); todas as rotas privadas exigem JWT e respondem 401 sem token (DA-09, T-08, CT-16); RLS no banco (DA-07). |
+| RNF-03 | DA-01 — monolito em camadas, sem chamadas de rede internas | Parcial: a listagem e os filtros existem e o filtro é feito pelo banco com índices (DA-07); não houve teste de carga com o Supabase real. |
+| RNF-04 | Regra no domínio (`validarUpload`), aplicada pelo middleware da rota `POST /api/materiais/arquivos` e pelo bucket do Storage (DA-07) | Atendido: formato e tamanho conferidos antes e depois de receber o arquivo (CT-29: 413 e 415). |
 
 ## **5\. Regras de negócio**
 
@@ -213,4 +213,6 @@ Como *estudante*, quero *organizar meus resumos, anotações e listas em pastas 
 | Sprint 3 | RF-01 / RF-03 | Esclarecida a "senha válida": mínimo de 8 caracteres, com pelo menos uma letra e um número; a mesma regra vale para a nova senha na recuperação. | Critério necessário para validar cadastro e redefinição de senha de forma objetiva; regra confirmada pelo grupo. | `src/models/usuario.js` |
 | Sprint 3 | RF-01, RF-02, RF-03 | Situação atualizada após a implementação do cadastro, login e recuperação de senha. | Fluxo modelado em `docs/modelagem/modelagem.md` (4.1) e implementado. | [PR \#15](https://github.com/pstehling/tp-eng-software/pull/15) |
 | Sprint 7 | RF-01, RF-02, RF-03 | Critérios de aceitação refinados com base na estratégia de testes: especificação de falha de serviço no login (T-06 / CT-06) e validação de e-mail institucional (CT-01). | Alinhamento com a estratégia de testes da Sprint 7 e tratamento de falhas de comunicação com serviços externos. | `docs/testes/plano-de-testes.md`, Issue [#22](https://github.com/pstehling/tp-eng-software/issues/22) |
+| Entrega final | RF-10 / RN-05 | Situação do RF-10 atualizada após a implementação do chat com IA (Google Gemini), com o contexto da questão ou da matéria. Texto do requisito e critérios da US-09 mantidos. | O grupo decidiu implementar o chat e escolheu o provedor no último dia da entrega; antes estava registrado como não atendido. | T-15, `src/rotas/chat.js`, `docs/evidencias/entrega-final-chat-ia.txt` |
+| Entrega final | RF-02, RF-04 a RF-09, RF-11 / RNF-01 a RNF-04 | Coluna "Situação final" e tabela 4.1 atualizadas após a implementação das telas e rotas de tela inicial, perfil, matérias, banco de questões, resolução, importação e materiais, e da proteção por JWT. Texto dos requisitos e critérios de aceitação mantidos. | Comparar o que foi especificado com o que foi entregue (regulamento, Sprint 8 e entrega final). | T-08 ([\#24](https://github.com/pstehling/tp-eng-software/issues/24)), T-09 ([\#25](https://github.com/pstehling/tp-eng-software/issues/25)), `docs/testes/evidencias-testes.md` |
 

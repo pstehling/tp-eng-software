@@ -8,29 +8,37 @@
 </head>
 <body>
     <header>
-        <nav>
-            <div class="logo">While(estuda)</div>
+        <nav aria-label="Navegação principal">
+            <a href="/index.html" class="logo">While(estuda)</a>
             <ul class="menu">
-                <li><a href="index.html">Início</a></li>
-                <li><a href="materiais.html">Materiais</a></li>
                 <li><a href="login/index.html">Entrar</a></li>
                 <li><a href="cadastro/index.html">Cadastrar</a></li>
-                
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main class="centralizado">
         <h1>Bem-vindo ao While(estuda)</h1>
         <p>Uma plataforma de estudos simples e intuitiva, desenvolvida especialmente para estudantes de computação.</p>
-        
+        <p>Resolva questões por matéria com correção na hora, acompanhe seu progresso e guarde resumos e listas em um só lugar.</p>
+
+        <div class="acoes" style="justify-content: center;">
+            <a class="botao" href="login/index.html">Entrar</a>
+            <a class="botao botao-secundario" href="cadastro/index.html">Criar conta</a>
+        </div>
+
         <br>
-        
-        <button id="demo">Testar Conexão com o Servidor</button>
-        <p id="resultado"></p>
+
+        <button id="demo" class="botao-secundario">Testar Conexão com o Servidor</button>
+        <p id="resultado" role="status"></p>
 
     </main>
 
+    <script src="js/sessao.js"></script>
+    <script>
+        // Quem já está logado vai direto para a tela inicial do estudante (RF-04)
+        if (lerSessao()) window.location.href = '/inicio.html';
+    </script>
     <script src="script.js"></script>
 </body>
 </html>

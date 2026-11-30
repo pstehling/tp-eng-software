@@ -117,8 +117,8 @@ npm test               # 33 testes: modelos, fluxo de autenticação e status
 | Gabriel Rocha de Almeida (@gabrielrooocha) | Elaboração da modelagem (7 diagramas, descrições e matrizes) | [`e6568f4`](https://github.com/pstehling/tp-eng-software/commit/e6568f4149376cc1b806b544cad4f6cb82fb204e) |
 | João Vitor Maximiliom Vieira (@joaovitormv) | Implementação do cadastro, login e recuperação de senha | [`aeaabd1`](https://github.com/pstehling/tp-eng-software/commit/aeaabd13d4cee5bbfd09e58ad7c8888ca1a856ca), [PR #15](https://github.com/pstehling/tp-eng-software/pull/15) |
 | Gabriel Soares Carvalho (@gabrielcarvalho28) | Revisão e merge do PR de autenticação | [PR #15](https://github.com/pstehling/tp-eng-software/pull/15) |
-| Pedro Stehling Mendes (@pstehling) | Modelos de domínio em `src/models/`, testes, imagens dos diagramas e atualização da documentação da sprint | `[PREENCHER com o link do PR da branch sprint-03]` |
-| Isadora Rocha Brito (@IsadoraRB-dge) | `[PREENCHER]` | `[PREENCHER]` |
+| Pedro Stehling Mendes (@pstehling) | Modelos de domínio em `src/models/`, testes, imagens dos diagramas e atualização da documentação da sprint | [`6759133`](https://github.com/pstehling/tp-eng-software/commit/6759133), [PR #20](https://github.com/pstehling/tp-eng-software/pull/20) |
+| Isadora Rocha Brito (@IsadoraRB-dge) | Nenhum commit nesta sprint no histórico do git (a contribuição anterior é a visão geral, nas Sprints 1 e 2) | [`967e657`](https://github.com/pstehling/tp-eng-software/commit/967e657) (14/09, fora desta sprint) |
 
 ## 6. GitHub, documentação e rastreabilidade — 0,50 ponto
 
@@ -149,11 +149,11 @@ A matriz completa, com todos os RF e RNF, está em [`docs/rastreabilidade.md`](.
 - **Critérios atendidos:** Todos os itens do checklist da seção 3 e o incremento mínimo da seção 4 (fluxo modelado evoluído, classes coerentes com o modelo estrutural e evidência de correspondência).
 - **Itens não concluídos:** Ver seção 8.
 - **Motivo das pendências:** Ver seção 8.
-- **Feedback recebido e ajustes:** `[PREENCHER após a revisão/correção desta sprint]`
+- **Feedback recebido e ajustes:** não há feedback do professor registrado no repositório (campo revisado na consolidação final, 29/11/2026).
 
 ## 8. Retrospectiva e próxima sprint
 
-- **Funcionou bem:** `[PREENCHER PELO GRUPO]`
+- **Funcionou bem:** os modelos de domínio foram implementados junto com os diagramas, com 33 testes automatizados, e a modelagem passou a ter correspondência direta com o código (retrospectiva escrita na consolidação final, a partir do histórico).
 - **Precisa melhorar:** As telas modeladas em 4.2, 4.3 e 4.4 (questão, IA e materiais — issues #8, #9 e #10) ainda não foram implementadas, e o logout (RF-02) segue pendente; não houve reunião formal na sprint, o que deixou as decisões espalhadas entre PR e documentos; a entrega foi concluída depois da data prevista (28/09).
 - **Ação concreta para a próxima sprint:** Fazer ao menos uma reunião registrada em `docs/reunioes/` no início da Sprint 4; registrar as decisões de projeto (persistência das questões e materiais, organização do backend) na Sprint 4 e usar os modelos de `src/models/` como base das próximas telas.
 

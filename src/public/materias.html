@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Matérias</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- RF-06 / US-05: matérias com tópicos e quantidade de questões -->
+    <main>
+        <h1>Matérias</h1>
+        <p>Escolha uma matéria para ver os tópicos e praticar as questões dela.</p>
+        <div id="mensagem" role="alert" hidden></div>
+        <div id="materias" class="grade"></div>
+    </main>
+
+    <script src="/js/sessao.js"></script>
+    <script>
+        exigirLogin();
+        montarMenu();
+
+        (async () => {
+            const { status, dados } = await api('/api/materias');
+            if (status !== 200) return mostrarMensagem(document.getElementById('mensagem'), dados.erro);
+
+            document.getElementById('materias').replaceChildren(...dados.materias.map((m) =>
+                el('article', { class: 'cartao' },
+                    el('h2', { texto: m.nome }),
+                    el('p', { texto: m.descricao }),
+                    el('p', {}, el('strong', { texto: `${m.totalQuestoes} questões` }), ` · ${m.topicos.length} tópicos`),
+                    el('ul', {}, m.topicos.map((t) => el('li', {},
+                        el('a', { href: `/questoes.html?materia=${encodeURIComponent(m.id)}&topico=${encodeURIComponent(t.id)}`, texto: t.nome })))),
+                    // US-05, critério 2: abre o banco de questões já filtrado pela matéria
+                    el('div', { class: 'acoes' },
+                        el('a', { class: 'botao', href: `/questoes.html?materia=${encodeURIComponent(m.id)}`, texto: 'Praticar questões' }),
+                        // RF-10: chat com o contexto da matéria
+                        el('a', { class: 'botao botao-secundario', href: `/chat.html?materia=${encodeURIComponent(m.id)}`, texto: 'Perguntar à IA' })))));
+        })();
+    </script>
+</body>
+</html>
