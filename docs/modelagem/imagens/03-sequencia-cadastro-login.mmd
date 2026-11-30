@@ -44,5 +44,5 @@ sequenceDiagram
         API-->>UI: 401 mensagem genérica
     else Autenticação válida
         AD-->>API: sucesso
-        API-->>UI: 200 + redirecionamento (sessão JWT gerida pelo Supabase)
+        API-->>UI: 200 + sessão JWT + redirecionamento para /inicio.html
     end

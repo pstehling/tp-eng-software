@@ -274,13 +274,13 @@ sequenceDiagram
         API-->>UI: 401 mensagem genérica
     else Autenticação válida
         AD-->>API: sucesso
-        API-->>UI: 200 + redirecionamento (sessão JWT gerida pelo Supabase)
+        API-->>UI: 200 + sessão JWT + redirecionamento para /inicio.html
     end
 ```
 
 **Descrição e decisões representadas:** o cadastro só chega ao serviço de autenticação depois de passar por `Usuario.validarCadastro()` (RN-01 e regra de senha); caso contrário, o backend responde `400` sem chamar o Supabase. A conta é criada como `PENDENTE_VERIFICACAO` e só passa a `ATIVO` com o token do e-mail. No login, a conta pendente recebe `403` com orientação para confirmar o e-mail, e credenciais inválidas recebem `401` com mensagem genérica (US-01, critério 2). Em relação à primeira versão do modelo, os endpoints propostos (`/api/auth/...`) foram substituídos pelos efetivamente implementados (`/api/cadastro`, `/api/login`, `/api/recuperar-senha`, `/api/salvar-nova-senha`), e o caso "conta pendente" foi separado de "credenciais inválidas" por ter tratamento diferente no código. O comportamento está coberto por [`tests/auth.test.js`](../../tests/auth.test.js).
 
-**Atualização da Sprint 5 (padrão Adapter, PP-01):** o backend deixou de chamar o Supabase diretamente. As rotas usam a interface `ServicoAutenticacao` ([`src/servicos/servico-autenticacao.js`](../../src/servicos/servico-autenticacao.js)), e o participante `AdaptadorSupabaseAuth` ([`src/servicos/adaptador-supabase-auth.js`](../../src/servicos/adaptador-supabase-auth.js)) traduz as chamadas e os erros do Supabase para motivos do domínio. Os casos "e-mail já cadastrado" e "conta pendente" passaram a ser identificados pelo código do erro (`user_already_exists`/`email_exists` e `email_not_confirmed`), e não pelo texto da mensagem. Os status HTTP do fluxo não mudaram. Justificativa em [`docs/padroes/padroes-de-projeto.md`](../padroes/padroes-de-projeto.md); testes em [`tests/adaptador-autenticacao.test.js`](../../tests/adaptador-autenticacao.test.js). A imagem `imagens/03-sequencia-cadastro-login.png` precisa ser regenerada a partir do `.mmd` atualizado.
+**Atualização da Sprint 5 (padrão Adapter, PP-01):** o backend deixou de chamar o Supabase diretamente. As rotas usam a interface `ServicoAutenticacao` ([`src/servicos/servico-autenticacao.js`](../../src/servicos/servico-autenticacao.js)), e o participante `AdaptadorSupabaseAuth` ([`src/servicos/adaptador-supabase-auth.js`](../../src/servicos/adaptador-supabase-auth.js)) traduz as chamadas e os erros do Supabase para motivos do domínio. Os casos "e-mail já cadastrado" e "conta pendente" passaram a ser identificados pelo código do erro (`user_already_exists`/`email_exists` e `email_not_confirmed`), e não pelo texto da mensagem. Os status HTTP do fluxo não mudaram. Justificativa em [`docs/padroes/padroes-de-projeto.md`](../padroes/padroes-de-projeto.md); testes em [`tests/adaptador-autenticacao.test.js`](../../tests/adaptador-autenticacao.test.js). A imagem `imagens/03-sequencia-cadastro-login.png` foi regenerada a partir do `.mmd` na entrega final, quando o login passou a devolver a sessão JWT ao navegador (DA-09).
 
 ---
 
@@ -292,25 +292,27 @@ Esse é o fluxo central de estudo. A questão é filtrada, respondida e corrigid
 sequenceDiagram
     actor E as Estudante
     participant UI as Frontend
-    participant API as Backend
+    participant API as rotas/questoes.js
+    participant R as RepositorioQuestoes
     participant Q as Questao
 
     E->>UI: Escolhe matéria e filtros
-    UI->>API: GET /api/questoes?materia&topico&dificuldade&q
-    API->>Q: Questao.filtrar()
-    Q-->>API: Questões filtradas
-    API-->>UI: Lista de questões
+    UI->>API: GET /api/questoes?materia&topico&dificuldade&q (com JWT)
+    API->>R: listarQuestoes(filtros)
+    R-->>API: Questões filtradas
+    API-->>UI: Lista de questões, sem gabarito
 
     E->>UI: Seleciona alternativa e confirma
     UI->>API: POST /api/questoes/:id/respostas
+    API->>R: obterQuestao(id)
+    R-->>API: Questao
     API->>Q: corrigir(usuarioId, alternativaId)
     Q-->>API: RespostaQuestao(correta)
-
-    API->>API: Salva RespostaQuestao
+    API->>R: registrarResposta(resposta)
     API-->>UI: Correta? + gabarito + explicação
 ```
 
-**Descrição e decisões representadas:** a filtragem considera matéria, tópico, dificuldade e busca textual. A correção é responsabilidade da entidade `Questao`, enquanto `RespostaQuestao` registra a resposta do estudante para formar o histórico e contribuir para o progresso.
+**Descrição e decisões representadas:** a filtragem considera matéria, tópico, dificuldade e busca textual. A correção é responsabilidade da entidade `Questao` (DP-03), enquanto `RespostaQuestao` registra a resposta do estudante para formar o histórico e contribuir para o progresso. *(Entrega final: o diagrama passou a mostrar o `RepositorioQuestoes`, que busca e grava os dados — no Supabase em produção, com o filtro feito pelo banco, e em memória nos testes, onde usa `Questao.filtrar()`. As rotas e o comportamento modelados na Sprint 3 foram implementados sem mudança.)*
 
 ---
 
@@ -442,6 +444,11 @@ stateDiagram-v2
 | Testes do adaptador | [`tests/adaptador-autenticacao.test.js`](../../tests/adaptador-autenticacao.test.js) | Tradução de erros por código e rotas com outra implementação da interface |
 | Telas do fluxo 4.1 | [`cadastro/`](../../src/public/cadastro/), [`login/`](../../src/public/login/), [`recuperar-senha/`](../../src/public/recuperar-senha/) em `src/public/` | Formulários que chamam os endpoints acima |
 | Testes do fluxo 4.1 | [`tests/auth.test.js`](../../tests/auth.test.js) | Cadastro, e-mail repetido, conta pendente, login e recuperação (Supabase simulado) |
+| Endpoints do fluxo 4.2 (entrega final) | [`src/rotas/questoes.js`](../../src/rotas/questoes.js) | `GET /api/questoes`, `GET /api/questoes/:id`, `POST /api/questoes/:id/respostas`, como no diagrama |
+| Telas do fluxo 4.2 (entrega final) | [`questoes.html`](../../src/public/questoes.html), [`questao.html`](../../src/public/questao.html) | Filtros e resolução com correção |
+| Endpoints e tela do fluxo 4.4 (entrega final) | [`src/rotas/materiais.js`](../../src/rotas/materiais.js), [`materiais.html`](../../src/public/materiais.html) | Upload segue a ordem do fluxograma: formato → tamanho → pasta do próprio usuário |
+| Persistência das entidades (entrega final) | [`src/servicos/adaptador-supabase-dados.js`](../../src/servicos/adaptador-supabase-dados.js), [`src/banco/esquema.sql`](../../src/banco/esquema.sql) | Tabelas `materias`, `topicos`, `questoes`, `respostas`, `perfis` e `itens_materiais` |
+| Testes dos fluxos 4.2 e 4.4 | [`tests/questoes.test.js`](../../tests/questoes.test.js), [`tests/materiais.test.js`](../../tests/materiais.test.js) | CT-20 a CT-25 e CT-28 a CT-30 |
 
 ---
 
@@ -455,7 +462,7 @@ stateDiagram-v2
 * `ConversaIA` possui contexto opcional de matéria ou questão para representar a manutenção de contexto da conversa.
 * A chave da API da IA permanece fora do modelo de domínio, na configuração do backend.
 * Foram definidas regras para upload de materiais: formatos `PDF`, `PNG`, `JPG` e `TXT`, limite de `50 MB` e acesso restrito ao proprietário.
-* Os domínios de e-mail aceitos e a regra de senha foram confirmados pelo grupo; permanecem a definir o SGBD das demais entidades e o formato definitivo dos identificadores.
+* Os domínios de e-mail aceitos e a regra de senha foram confirmados pelo grupo; o SGBD das demais entidades foi definido na Sprint 6 (PostgreSQL do Supabase, DA-07) e implementado na entrega final.
 
 ---
 
@@ -465,9 +472,9 @@ stateDiagram-v2
 | ------------------ | ------------------------------------------------------------ | -------------------------------------------------- |
 | Domínios de e-mail | Implementado com `ufla.br` e `estudante.ufla.br` como padrão, configurável pela variável `DOMINIOS_INSTITUCIONAIS` | Confirmado pelo grupo na Sprint 3 |
 | Regra de senha     | Implementado: mínimo de 8 caracteres, com letra e número (`validarSenha()`) | Confirmado pelo grupo na Sprint 3 |
-| Persistência       | Autenticação já usa o Supabase Auth (PR #15); as demais entidades ainda não são persistidas | Definir a persistência das demais entidades na Sprint 4 |
-| Identificadores    | `id` tratado como identificador opaco                        | Definir entre string/UUID e implementação do banco |
-| Endpoints          | Fluxo 4.1 implementado; endpoints dos fluxos 4.2 a 4.4 ainda são propostos | Implementar conforme evolução do backend |
+| Persistência       | Implementada na entrega final: PostgreSQL e Storage do Supabase (DA-07, `src/banco/esquema.sql`) | Concluído |
+| Identificadores    | Texto legível para matérias, tópicos e questões iniciais (ex.: `aed-01`); UUID para usuários, questões importadas e materiais | Concluído |
+| Endpoints          | Fluxos 4.1, 4.2 e 4.4 implementados; fluxo 4.3 (dúvida com IA) não implementado | RF-10 fica como trabalho futuro |
 
 ---
 
@@ -484,6 +491,7 @@ stateDiagram-v2
 | Sprint 3 | Estados do usuário             | Representar o ciclo de vida da conta                        | [`src/models/usuario.js`](../../src/models/usuario.js) |
 | Sprint 5 | Cadastro, verificação e login  | Participante `AdaptadorSupabaseAuth` incluído (padrão Adapter, PP-01) | [`docs/padroes/padroes-de-projeto.md`](../padroes/padroes-de-projeto.md) |
 | Sprint 6 | Cadastro, verificação e login; correspondência modelo × código | Rotas movidas de `server.js` para `src/rotas/autenticacao.js` na reorganização arquitetural; o fluxo e as respostas não mudaram | [`docs/arquitetura/arquitetura.md`](../arquitetura/arquitetura.md) |
+| Entrega final | Resolver questão (4.2); correspondência modelo × código; seção 8 | Participante `RepositorioQuestoes` incluído ao implementar o fluxo; persistência e identificadores definidos | [`src/rotas/questoes.js`](../../src/rotas/questoes.js), [`src/servicos/repositorios.js`](../../src/servicos/repositorios.js) |
 
 > **Evidências no GitHub:** primeira versão deste documento no commit [`e6568f4`](https://github.com/pstehling/tp-eng-software/commit/e6568f4149376cc1b806b544cad4f6cb82fb204e); implementação do fluxo 4.1 no commit [`aeaabd1`](https://github.com/pstehling/tp-eng-software/commit/aeaabd13d4cee5bbfd09e58ad7c8888ca1a856ca) ([PR #15](https://github.com/pstehling/tp-eng-software/pull/15)); modelos de domínio, testes e imagens dos diagramas na branch `sprint-03` (ver [`docs/sprints/sprint-03.md`](../sprints/sprint-03.md)).
 
