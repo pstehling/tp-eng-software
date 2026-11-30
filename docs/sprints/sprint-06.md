@@ -5,6 +5,9 @@
 - **Tag obrigatória:** `sprint-06`
 - **Responsável por conferir este arquivo:** @pstehling
 
+> **Campos completados na consolidação final (29/11/2026)**, a partir do histórico do git e dos documentos da sprint. A tag `sprint-06` não foi alterada; o que mudou foi só este arquivo na `main` (regulamento, seção 7.3).
+
+
 ## 1. Pergunta que esta sprint deve responder
 
 **Como as partes principais da aplicação são organizadas, comunicam-se, executam e são implantadas?**
@@ -77,17 +80,17 @@ npm start                      # http://localhost:3000
 
 | Issue | Descrição | Responsável | Critério de aceitação/conclusão | Situação |
 |---|---|---|---|---|
-| `[#23]` | T-07 — Documentar a arquitetura e reorganizar o backend em camadas | `[PREENCHER]` | `arquitetura.md` com todos os itens do regulamento; cada componente do diagrama ligado a um arquivo real; testes anteriores passando sem alteração | Concluída |
-| `[#24]` | T-08 — Proteger rotas privadas com JWT (RNF-02) | `[PREENCHER]` | Rota privada sem token recebe `401`; com token válido responde normalmente; teste de integração cobrindo os dois casos | Pendente — prioridade Alta, Sprint 7 |
-| `[#25]` | T-09 — Definir e implementar a persistência de questões e materiais | `[PREENCHER]` | Tecnologia registrada como decisão em `docs/arquitetura/arquitetura.md` (DA-07); interface de serviço criada, com implementação em memória para os testes | Pendente — prioridade Alta, PostgreSQL do Supabase (DA-07) |
-| `[#26]` | T-10 — Publicar a aplicação | `[PREENCHER]` | URL pública responde `/api/status` com `"autenticacao": "configurado"`; cadastro, confirmação e login funcionam nela; URL registrada no `README.md` | Pendente — prioridade Média, Render (DA-08) |
-| `[#27]` | T-11 — Retirar `src/.env` do git e gerar novas chaves | `[PREENCHER]` | `git rm --cached src/.env` enviado; chaves novas geradas e distribuídas fora do GitHub; aplicação funcionando com elas | Pendente — prioridade Alta, Sprint 7 |
+| [#23](https://github.com/pstehling/tp-eng-software/issues/23) | T-07 — Documentar a arquitetura e reorganizar o backend em camadas | @pstehling | `arquitetura.md` com todos os itens do regulamento; cada componente do diagrama ligado a um arquivo real; testes anteriores passando sem alteração | Concluída |
+| [#24](https://github.com/pstehling/tp-eng-software/issues/24) | T-08 — Proteger rotas privadas com JWT (RNF-02) | — nesta sprint (concluído na entrega final por @pstehling) | Rota privada sem token recebe `401`; com token válido responde normalmente; teste de integração cobrindo os dois casos | Pendente — prioridade Alta, Sprint 7 |
+| [#25](https://github.com/pstehling/tp-eng-software/issues/25) | T-09 — Definir e implementar a persistência de questões e materiais | — nesta sprint (concluído na entrega final por @pstehling) | Tecnologia registrada como decisão em `docs/arquitetura/arquitetura.md` (DA-07); interface de serviço criada, com implementação em memória para os testes | Pendente — prioridade Alta, PostgreSQL do Supabase (DA-07) |
+| [#26](https://github.com/pstehling/tp-eng-software/issues/26) | T-10 — Publicar a aplicação | — (não concluído) | URL pública responde `/api/status` com `"autenticacao": "configurado"`; cadastro, confirmação e login funcionam nela; URL registrada no `README.md` | Pendente — prioridade Média, Render (DA-08) |
+| [#27](https://github.com/pstehling/tp-eng-software/issues/27) | T-11 — Retirar `src/.env` do git e gerar novas chaves | — nesta sprint (feito por @IsadoraRB-dge na Sprint 8) | `git rm --cached src/.env` enviado; chaves novas geradas e distribuídas fora do GitHub; aplicação funcionando com elas | Pendente — prioridade Alta, Sprint 7 |
 
 ### Acompanhamento
 
-- **GitHub Project:** `[link filtrado ou visão da sprint]`
+- **GitHub Project:** [https://github.com/users/pstehling/projects/2](https://github.com/users/pstehling/projects/2)
 - **Reuniões/decisões:** [decisões de encerramento da Sprint 6 (09/11/2026)](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/reunioes/2026-11-09-decisoes-sprint-06.md) — priorização de T-06 e T-08 a T-11, persistência (DA-07) e hospedagem (DA-08). Registro feito pelo Scrum Master, sem reunião do grupo, pendente de validação na Sprint 7.
-- **Impedimentos:** `[PREENCHER]`
+- **Impedimentos:** as partes divididas entre os integrantes (Issues, testes manuais, revisão) foram concluídas no último dia, e o merge na `main` gerou conflitos nos mesmos arquivos (`backlog-produto.md` e `sprint-06.md`), resolvidos por @joaovitormv e @pstehling.
 - **Mudanças de escopo:** T-08 a T-11 foram identificados durante a sprint e registrados no backlog, sem implementação; T-11 e T-08 foram priorizados para a Sprint 7.
 
 ## 6. GitHub, documentação e rastreabilidade — 0,50 ponto
@@ -115,8 +118,8 @@ npm start                      # http://localhost:3000
 - **O que foi demonstrado:** fluxo de conta executado no navegador, com o Supabase real, depois da reorganização do servidor: [cadastro realizado](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/evidencias/Evidencia1.jpeg), [e-mail de confirmação recebido](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/evidencias/Evidencia2.jpeg), [cadastro com e-mail repetido recusado](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/evidencias/Evidencia4.jpeg), [login bloqueado para conta não verificada](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/evidencias/Evidencia8.jpeg), [login após confirmação abrindo a tela de materiais](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/evidencias/Evidencia3.jpeg), [pedido de recuperação de senha](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/evidencias/Evidencia5.jpeg), [e-mail de redefinição recebido](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/evidencias/Evidencia6.jpeg) e [tela de nova senha](https://github.com/pstehling/tp-eng-software/blob/sprint-06/docs/evidencias/Evidencia7.jpeg).
 - **Critérios atendidos:** o contrato HTTP com o frontend não mudou (as páginas funcionam sem alteração em `src/public/`); os 58 testes automatizados passam; RF-01, RF-02, RF-03 e RN-03 continuam funcionando com o Supabase real. Não foram registrados em print o login com senha errada nem a gravação da nova senha.
 - **Itens não concluídos:** publicação da aplicação (T-10); proteção de rotas por JWT (T-08); regeneração da imagem `03-sequencia-cadastro-login.png` a partir do `.mmd` atualizado (o `.mmd` está correto; o `.png` ainda mostra a versão da Sprint 5).
-- **Motivo das pendências:** `[PREENCHER]`
-- **Feedback recebido e ajustes:** `[PREENCHER]`
+- **Motivo das pendências:** T-08 a T-11 foram identificados pela própria análise arquitetural desta sprint e priorizados para as seguintes; a publicação (T-10) depende de criar o serviço na conta do grupo.
+- **Feedback recebido e ajustes:** não há feedback do professor registrado no repositório. Ajuste interno: o link da Issue T-07 e os links de PR e commit desta seção foram corrigidos antes da tag (`203232b`).
 
 ## 8. Retrospectiva e próxima sprint
 
