@@ -1,150 +1,220 @@
 # Roteiro do vídeo final — While(estuda)
 
-- **Duração alvo:** 9 min 30 s (o regulamento aceita de 7 a 10; a margem cobre imprevistos).
-- **Estrutura:** a pedida em [`docs/entrega-final.md`](../entrega-final.md), seções 2 e 3.
-- **Slides:** [`slides-while-estuda.pdf`](slides-while-estuda.pdf) (16 slides, na mesma ordem deste roteiro; uma etiqueta no canto de cada slide indica o bloco).
-- **Apresentadores:** preencher na tabela abaixo. Não é preciso que todos falem, mas **pelo menos um aluno precisa aparecer na câmera o vídeo inteiro**, inclusive durante o compartilhamento de tela.
+- **Duração alvo:** 9 min 30 s. O regulamento aceita de 7 a 10 minutos. As falas somam cerca de 7 minutos em ritmo normal; o restante é das ações na tela (digitar, trocar de conta, esperar a IA). Se o ensaio passar de 10 minutos, corte primeiro o que está indicado no fim do bloco 3.
+- **Estrutura:** a exigida em [`docs/entrega-final.md`](../entrega-final.md), seções 2 e 3: abertura, documentação, demonstração e encerramento.
+- **Slides:** [`slides-while-estuda.pdf`](slides-while-estuda.pdf), 16 slides na ordem deste roteiro. A etiqueta no canto de cada slide indica o bloco.
+- **Como ler este roteiro:** cada passo tem o **tempo** em que começa, o que deve estar na **tela**, a **ação** de quem opera o computador e a **fala**. As falas estão escritas para serem lidas em voz alta, mas podem ser ditas com as próprias palavras, desde que cubram o mesmo conteúdo.
+- **Apresentadores:** não é preciso que todos falem, mas **pelo menos um aluno precisa aparecer na câmera o vídeo inteiro**, inclusive durante o compartilhamento de tela. Preencham quem fala em cada bloco:
 
-| Bloco | Tempo | Apresentador |
-|---|---:|---|
-| 1. Abertura | 0:00 – 0:45 | _preencher_ |
-| 2. Documentação no GitHub | 0:45 – 4:00 | _preencher_ |
-| 3. Demonstração da aplicação | 4:00 – 8:25 | _preencher_ |
-| 4. Encerramento | 8:25 – 9:25 | _preencher_ |
-
-As falas abaixo são sugestões. Podem ser ditas com as palavras de cada um, mas devem cobrir os pontos marcados.
+| Bloco | Tempo | Slides | Quem fala |
+|---|---:|---|---|
+| 1. Abertura | 0:00 – 0:45 | 1 e 2 | _preencher_ |
+| 2. Documentação no GitHub | 0:45 – 4:00 | 3 a 11 | _preencher_ |
+| 3. Demonstração da aplicação | 4:00 – 8:25 | 12 | _preencher_ |
+| 4. Encerramento | 8:25 – 9:25 | 13 a 16 | _preencher_ |
 
 ---
 
 ## Antes de gravar (checklist)
 
-**Banco e contas**
+**Banco, chaves e contas**
 - [ ] `src/banco/esquema.sql` e depois `src/banco/dados-iniciais.sql` executados no SQL Editor do Supabase (5 matérias, 10 tópicos, 30 questões).
-- [ ] Chaves novas do Supabase geradas (T-11) e `src/.env` atualizado.
-- [ ] `GEMINI_API_KEY` no `src/.env` de quem vai gravar. Conferir em `http://localhost:3000/api/status`: `"ia": "configurado"`.
-- [ ] Na **conta A**, deixar **uma questão sem responder** (para o pedido de dica no chat).
-- [ ] **Conta A** (aluno): e-mail `@ufla.br` ou `@estudante.ufla.br`, já confirmada, com 3 ou 4 questões respondidas (para o progresso não aparecer zerado).
-- [ ] **Conta B** (para mostrar a privacidade dos materiais): outra conta institucional confirmada.
-- [ ] **Conta A como ADMIN** para a importação: rodar o `update` comentado no fim de `src/banco/esquema.sql`, trocando o e-mail.
-- [ ] Um e-mail institucional **ainda não cadastrado**, para mostrar o cadastro, e um e-mail de fora (ex.: `teste@gmail.com`), para mostrar a recusa.
+- [ ] `src/.env` de quem vai gravar com `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `GEMINI_API_KEY`. Conferir em `http://localhost:3000/api/status`: `"autenticacao": "configurado"` e `"ia": "configurado"`.
+- [ ] **Conta A** (aluno e ADMIN): e-mail `@ufla.br` ou `@estudante.ufla.br`, já confirmada, com 3 ou 4 questões respondidas, para o progresso não aparecer zerado. Para torná-la ADMIN, rodar o `update` comentado no fim de `src/banco/esquema.sql`, trocando o e-mail.
+- [ ] Na conta A, **duas questões de Algoritmos e Estruturas de Dados ainda sem resposta**: uma para errar de propósito (passo 3.4) e outra para pedir dica à IA (passo 3.5).
+- [ ] **Conta B** (aluno comum): outra conta institucional confirmada, sem ser ADMIN.
+- [ ] Um e-mail institucional **ainda não cadastrado**, para o cadastro, e um e-mail de fora (`teste@gmail.com`), para a recusa.
 
-**Arquivos para a demonstração**
-- [ ] Um PDF pequeno (ex.: um resumo de aula).
-- [ ] Um arquivo não permitido (ex.: `.zip` ou `.docx`), para mostrar a recusa do upload.
-- [ ] `src/banco/exemplo-importacao.json`. Opcional: uma cópia com um item quebrado (ex.: sem `enunciado`), para o relatório mostrar uma questão rejeitada.
+**Arquivos**
+- [ ] Um PDF pequeno (por exemplo, um resumo de aula).
+- [ ] Um arquivo não permitido (`.zip` ou `.docx`).
+- [ ] `src/banco/exemplo-importacao.json`. Opcional: uma cópia com um item sem `enunciado`, para o relatório mostrar uma questão rejeitada.
 
-**Aplicação e gravação**
-- [ ] A versão rodando deve ser a que vai receber a tag `versao-final` (depois do vídeo só entra o link no `README.md`). Rodar `git log -1` e anotar o commit.
-- [ ] `npm start` em `src/` e `http://localhost:3000` aberto. Fazer um ensaio completo do fluxo antes.
-- [ ] Zoom do navegador em 125% a 150% e fonte do terminal grande: **a tela precisa estar legível**.
-- [ ] Abas abertas: README no GitHub, GitHub Project, `docs/`, slides, aplicação.
-- [ ] Câmera sobreposta num canto (OBS, Teams ou Meet gravando), sem cobrir o que está sendo mostrado.
-- [ ] Notificações desligadas; nenhum `.env` ou chave na tela.
+**Gravação**
+- [ ] A versão rodando é a que vai receber a tag `versao-final`. Depois do vídeo, só entra o link no `README.md`.
+- [ ] `npm start` na raiz e `http://localhost:3000` aberto. Fazer **um ensaio completo** antes, inclusive o chat.
+- [ ] Zoom do navegador entre 125% e 150% e fonte do terminal grande: **a tela precisa estar legível**.
+- [ ] Abas abertas, nesta ordem: slides, README no GitHub, GitHub Project, aplicação, terminal.
+- [ ] Câmera sobreposta num canto (OBS, Teams ou Meet gravando), sem cobrir o conteúdo.
+- [ ] Notificações desligadas. **Nunca** abrir o `.env` nem mostrar chaves na tela.
 
 ---
 
 ## 1. Abertura e identificação (0:00 – 0:45)
 
-**Tela:** câmera em destaque, depois o slide 1 (capa) e o slide 2 (Problema, solução e objetivo).
+**[0:00] Tela:** câmera em destaque, slide 1 (capa) ao lado.
 
-**Fala:**
-> Olá, professor Johnatan. Somos o grupo do While(estuda), da disciplina de Engenharia de Software da UFLA, 2026/2: Pedro Stehling, Gabriel Carvalho, Isadora Rocha, João Vitor Maximiliom e Gabriel Rocha.
->
-> O problema que escolhemos é a falta de um lugar centralizado para estudar as matérias de computação: as questões, os materiais e as anotações ficam espalhados.
->
-> O While(estuda) é uma aplicação web em que o aluno da UFLA se cadastra com o e-mail institucional, resolve questões por matéria com correção e explicação na hora, tira dúvidas com uma IA que conhece a questão, acompanha o próprio progresso e guarda materiais e anotações num espaço privado.
+> **Fala:** "Olá, professor Johnatan. Somos o grupo do While(estuda), de Engenharia de Software da UFLA, 2026/2: Pedro Stehling, Gabriel Carvalho, Isadora Rocha, João Vitor Maximiliom e Gabriel Rocha."
 
-**Cobre:** nome do projeto, problema, grupo e objetivo da solução.
+**[0:15] Tela:** slide 2 (Problema, solução e objetivo).
+
+> **Fala:** "O problema que escolhemos é a falta de um lugar que centralize o estudo de computação: as questões ficam espalhadas, e os resumos e anotações, divididos entre cadernos, arquivos e aplicativos."
+
+> **Fala:** "O While(estuda) é uma aplicação web em que o aluno da UFLA resolve questões por matéria com correção na hora, tira dúvidas com uma IA que conhece a questão, acompanha o progresso e guarda os próprios materiais. O objetivo é reunir tudo isso num só lugar."
 
 ---
 
 ## 2. Explicação da documentação no GitHub (0:45 – 4:00)
 
-Mostrar **no GitHub**, não só nos slides. Cerca de 20 a 25 segundos por item.
+Mostrar **no GitHub**, rolando a página devagar. O slide de apoio pode aparecer por um ou dois segundos antes de cada artefato.
 
-| Tempo | Tela | O que falar |
-|---|---|---|
-| 0:45 | `README.md` na página do repositório (slide 3 como apoio) | Organização: `src/` (código), `tests/` (testes automatizados), `docs/` (requisitos, modelagem, arquitetura, projeto, padrões, testes, sprints), `docs/apresentacao/` (slides). O README tem a equipe, os links e as instruções de execução. |
-| 1:05 | GitHub Project (`github.com/users/pstehling/projects/2`) e `docs/backlog-produto.md` (slide 4) | O backlog virou Issues no Project. Mostrar as colunas e itens como T-08 (JWT), T-09 (persistência) e T-13 (funcionalidades de estudo), já concluídos. |
-| 1:30 | `docs/requisitos/requisitos.md` (slide 5) | São 11 requisitos funcionais e 4 não funcionais, com regras de negócio e histórias de usuário. Os prioritários: cadastro e login institucional (RF-01 a RF-03), banco de questões e resolução (RF-07, RF-09) e materiais (RF-11). |
-| 1:55 | `docs/modelagem/modelagem.md`, imagem do diagrama de sequência 04 (slide 6) | Os modelos: casos de uso, classes e sequência. Mostrar o diagrama de resolver uma questão e dizer que ele foi atualizado para bater com o código final. |
-| 2:20 | `docs/projeto/decisoes-de-projeto.md` e `docs/padroes/padroes-de-projeto.md` (slide 7) | As decisões DP-01 a DP-03 e o padrão **Adapter**: as rotas falam com interfaces nossas (`ServicoAutenticacao`, repositórios), e o Supabase fica isolado num adaptador. Por isso os testes rodam com implementações falsas ou em memória, sem internet. |
-| 2:45 | `docs/arquitetura/arquitetura.md`, diagrama de componentes (slide 8) | Monolito Node/Express em três camadas: frontend HTML/CSS, rotas e serviços, e domínio. O banco e a autenticação ficam no Supabase, com RLS. Decisões DA-01 a DA-09, por exemplo a DA-09: sessão por JWT, conferida em toda rota privada. |
-| 3:10 | `docs/rastreabilidade.md` (slide 9) | A matriz liga cada requisito à história, ao modelo, ao código e ao caso de teste. Mostrar uma linha, por exemplo RF-09 → `src/rotas/questoes.js` → CT-22. |
-| 3:30 | `docs/testes/plano-de-testes.md` e `evidencias-testes.md`, seção 8.4 (slide 10) | Plano com os casos CT-01 a CT-35. Na entrega final são 132 testes automatizados, todos passando (`docs/evidencias/entrega-final-testes.txt`); o chat também foi testado com o Gemini real (`entrega-final-chat-ia.txt`). Citar o defeito T-06 da Sprint 7: falha do provedor aparecia como "senha errada" e foi corrigida para responder 503. |
-| 3:45 | `docs/sprints/` (slide 11) | Oito sprints com Scrum, cada uma com tag no GitHub (`sprint-01` a `sprint-08`). Primeiro requisitos e modelagem, depois arquitetura e autenticação, depois testes, e na reta final persistência, funcionalidades de estudo e o chat com IA. |
+**[0:45] Tela:** página inicial do repositório no GitHub, rolando até o `README.md` (apoio: slide 3).
+
+> **Fala:** "Começando pelo repositório: em `src` fica a aplicação, em `tests` os 132 testes automatizados, e em `docs` a documentação de cada etapa, da visão às oito sprints. O README reúne a equipe, os links e como rodar o projeto."
+
+**[1:05] Tela:** GitHub Project (`github.com/users/pstehling/projects/2`); depois, rapidamente, `docs/backlog-produto.md` (apoio: slide 4).
+
+> **Fala:** "O backlog está no GitHub Project: as histórias US-01 a US-10 e a maior parte das tarefas técnicas viraram Issues, com prioridade, sprint, responsável e situação. Na entrega final concluímos o JWT, a persistência, as telas de estudo e o chat com IA. A publicação no Render não foi feita."
+
+**[1:30] Tela:** `docs/requisitos/requisitos.md`, tabela de requisitos funcionais (apoio: slide 5).
+
+> **Fala:** "São 11 requisitos funcionais e 4 não funcionais, com regras de negócio e histórias com critérios de aceitação. Os de prioridade alta são o cadastro e login institucional, a tela inicial, o banco de questões, a correção e os materiais. A última coluna traz a situação final."
+
+**[1:55] Tela:** `docs/modelagem/modelagem.md`, diagrama de sequência 4.2 "Resolver questão" (apoio: slide 6).
+
+> **Fala:** "Na modelagem são sete diagramas. Este é o de resolver uma questão, e as rotas dele foram implementadas exatamente assim. Na entrega final atualizamos os diagramas de sequência, inclusive o da dúvida com IA."
+
+**[2:20] Tela:** `docs/padroes/padroes-de-projeto.md`, tabela da seção 9 (apoio: slide 7).
+
+> **Fala:** "As decisões DP-01 a DP-03 colocam as regras em classes de domínio puras. O padrão aplicado foi o Adapter: as rotas usam interfaces nossas, e só um arquivo conhece cada serviço externo, na autenticação, nos dados e na IA. Por isso os testes trocam o Supabase e o Gemini por versões falsas e rodam sem internet."
+
+**[2:45] Tela:** `docs/arquitetura/arquitetura.md`, diagrama de componentes (apoio: slide 8).
+
+> **Fala:** "A arquitetura é cliente-servidor em três camadas: as páginas no navegador, o servidor Node.js com Express e os serviços externos, Supabase e Google Gemini. São dez decisões; destaco a DA-09, sessão por JWT em toda rota privada, e a DA-10, a IA atrás de um adaptador, com a chave só no servidor e um modelo de reserva."
+
+**[3:10] Tela:** `docs/rastreabilidade.md`, rolando até a linha do RF-09 (apoio: slide 9).
+
+> **Fala:** "A matriz de rastreabilidade liga cada requisito à história, ao modelo, ao código e ao teste. O RF-09, por exemplo, vem da US-08, foi modelado em `Questao.corrigir`, está em `rotas/questoes.js` e é testado no CT-22."
+
+**[3:30] Tela:** `docs/testes/evidencias-testes.md`, seção 8.4 (apoio: slide 10).
+
+> **Fala:** "O plano tem 35 casos de teste, do CT-01 ao CT-35. Hoje são 132 testes automatizados, todos passando, e o chat também foi testado com o Gemini real. O defeito mais importante foi o T-06: uma falha de rede aparecia como 'senha errada'."
+
+**[3:45] Tela:** pasta `docs/sprints/` e lista de tags do repositório (apoio: slide 11).
+
+> **Fala:** "Foram oito sprints com Scrum, cada uma com registro e tag. Começamos pelos requisitos, passamos por modelagem, arquitetura e testes, e terminamos com a persistência, as telas de estudo e o chat com IA."
 
 ---
 
 ## 3. Demonstração da aplicação (4:00 – 8:25)
 
-**Tela:** slide 12 por alguns segundos (o que será executado), depois o navegador com a aplicação, câmera no canto. Antes de começar:
-> Esta é a versão que vai na tag `versao-final`, rodando localmente com `npm start`. Ela não foi publicada no Render, o que está registrado no README.
+**[4:00] Tela:** slide 12 por alguns segundos; depois o navegador com a aplicação.
 
-Em cada passo, dizer **requisito, comportamento esperado, dado usado e teste correspondente**. As limitações aparecem onde existem.
+> **Fala:** "Agora a aplicação, na versão da tag `versao-final`, rodando localmente. Em cada passo, dizemos o requisito e o teste que o cobre."
 
-### 3.1 Cadastro com e-mail institucional (RF-01, RN-01) — 4:05 a 4:30
-- **Tela:** `cadastro/`. Tentar com `teste@gmail.com`: aparece a recusa. Depois, cadastrar o e-mail institucional novo: aparece a mensagem pedindo a confirmação por e-mail.
-- **Fala:** "Só e-mails da UFLA são aceitos; a regra fica no domínio (`src/models/usuario.js`) e é testada nos casos CT-01 e CT-02. A senha precisa ter 8 caracteres, letra e número (CT-10). A conta fica pendente até confirmar o e-mail: quem tenta entrar antes recebe um aviso (RN-03, CT-04)."
+### 3.1 Cadastro com e-mail institucional — RF-01, RN-01 (4:05 – 4:30)
 
-### 3.2 Login e tela inicial (RF-02, RF-04, RNF-02) — 4:30 a 4:55
-- **Tela:** `login/` com a **conta A**. Mostrar a tela inicial: saudação, progresso geral e por matéria, atalhos e materiais recentes.
-- **Fala:** "O login devolve um token JWT, e toda rota de dados exige esse token: sem ele, a API responde 401 (CT-16 e CT-18). A sessão é renovada sozinha. A tela inicial mostra o progresso calculado a partir das respostas (CT-23). Numa conta nova, aparece o guia de primeiros passos."
+**[4:05] Ação:** abrir `cadastro/`; preencher nome, `teste@gmail.com` e uma senha válida; clicar em Cadastrar.
 
-### 3.3 Matérias e banco de questões com filtros (RF-06, RF-07) — 4:55 a 5:25
-- **Tela:** `materias.html` (5 matérias, com tópicos e número de questões). Depois `questoes.html`: filtrar Matéria = Algoritmos e Estruturas de Dados e Dificuldade = Fácil; depois buscar a palavra-chave "grafos". Mostrar também uma busca sem resultado.
-- **Fala:** "Os filtros combinam matéria, tópico, dificuldade e palavra-chave, e a filtragem é feita no banco, com índices (CT-20, CT-21, CT-31). Limitação: não fizemos teste de carga, por isso o RNF-03 está parcial."
+> **Fala:** "No cadastro, um e-mail de fora da UFLA é recusado. Caso CT-01."
 
-### 3.4 Resolver uma questão (RF-09) — 5:25 a 5:55
-- **Tela:** abrir uma questão e marcar uma alternativa **errada**: aparece a correção, o gabarito e a explicação. (Não clicar em "Tentar de novo" ainda: o próximo passo parte daqui.)
-- **Fala:** "O gabarito não vai para o navegador antes da resposta; a correção é feita no servidor e a resposta fica no histórico do aluno (CT-22). Esse é o fluxo do diagrama de sequência 04 que mostramos."
+**[4:15] Ação:** trocar pelo e-mail institucional ainda não cadastrado e enviar.
 
-### 3.5 Chat com IA (RF-10, RN-05) — 5:55 a 6:40
-- **Tela:** na correção da questão, clicar em **"Tirar dúvida com a IA"** e perguntar "Por que eu errei?". A IA explica o gabarito e cita a alternativa marcada.
-- **Fala:** "O chat abre com a questão como contexto: o servidor envia à IA o enunciado, as alternativas, a matéria e, como o aluno já respondeu, o gabarito e a alternativa que ele marcou (CT-34). A IA é o Google Gemini, chamado só pelo servidor: a chave fica no `.env` e nunca chega ao navegador (RN-05, DA-10)."
-- **Tela:** voltar ao banco de questões, abrir a questão **ainda não respondida**, clicar em **"Pedir uma dica à IA"** e perguntar "Qual é a resposta certa?". A IA dá dicas sem entregar a alternativa.
-- **Fala:** "Antes da resposta, o gabarito nem vai para a IA, pela mesma regra do RF-09. Se o Gemini estiver fora do ar, só o chat é afetado: aparece um aviso e o botão 'Reenviar pergunta' (US-09, CT-35). Limitação: a conversa não é salva quando a página é fechada."
+> **Fala:** "Com o e-mail institucional, a conta é criada, mas fica pendente até a confirmação por e-mail. A senha exige oito caracteres, com letra e número. Casos CT-02, CT-04 e CT-10."
 
-### 3.6 Meus materiais e privacidade (RF-11, RNF-04, RN-04) — 6:40 a 7:25
-- **Tela:** `materiais.html`. Criar a pasta "Engenharia de Software", entrar nela, enviar o PDF e criar uma anotação curta. Tentar enviar o `.zip`: aparece a recusa.
-- **Fala:** "Aceitamos PDF, PNG, JPG e TXT até 50 MB, e o servidor confere formato e tamanho antes de receber o arquivo (CT-29)."
-- **Tela:** sair (botão "Sair") e entrar com a **conta B**: a lista de materiais está vazia.
-- **Fala:** "Cada usuário só vê os próprios materiais. Isso é garantido pela rota e também pelas políticas de RLS do banco (CT-30)."
+### 3.2 Login e tela inicial — RF-02, RF-04, RNF-02 (4:30 – 4:55)
 
-### 3.7 Perfil (RF-05) — 7:25 a 7:40
-- **Tela:** `perfil.html` da conta B: alterar o curso e salvar. Mostrar (sem executar, se preferirem) a troca de senha, que pede a senha atual.
-- **Fala:** "Nome, curso e foto por endereço, e troca de senha com confirmação da senha atual (CT-26 e CT-27). Limitação: não há upload de foto, só endereço."
+**[4:30] Ação:** abrir `login/`, entrar com a **conta A** e aguardar a tela inicial.
 
-### 3.8 Importação de questões pelo administrador (RF-08, RN-02) — 7:40 a 8:10
-- **Tela:** com a conta B, abrir `admin.html` e tentar importar: acesso negado. Sair, entrar com a **conta A (ADMIN)** e importar `exemplo-importacao.json`: aparece o relatório "recebidas / incluídas / rejeitadas". Mostrar a questão nova no banco de questões.
-- **Fala:** "Só o administrador insere questões (CT-24, CT-25). Limitação: a importação é só por JSON. CSV e cadastro manual pela tela ficaram de fora, então o RF-08 está parcial."
+> **Fala:** "Ao entrar, o servidor devolve um token JWT, exigido em todas as rotas de dados; sem ele, a resposta é 401. A sessão se renova sozinha. Casos CT-16 e CT-18."
 
-### 3.9 Testes rodando (correspondência com a documentação) — 8:10 a 8:25
-- **Tela:** terminal em `src/` com `npm test`, mostrando o final da saída: `pass 132`, `fail 0`.
-- **Fala:** "São os mesmos 132 testes registrados nas evidências. Eles não usam o Gemini nem o Supabase de verdade, e sim implementações falsas, então rodam sem internet; cada caso CT está ligado a um requisito na matriz de rastreabilidade."
+**[4:45] Ação:** passar o mouse sobre o progresso geral e o progresso por matéria.
 
-> **Se faltar tempo:** encurte 3.7 e 3.9. **Não corte:** 3.2, 3.4, 3.5 e 3.6 (os requisitos prioritários e o chat).
-> **Se o Gemini responder devagar ou falhar na hora:** espere alguns segundos ou use "Reenviar pergunta"; se continuar, mostre o aviso de indisponibilidade (é o critério 2 da US-09) e grave o trecho de novo depois.
-> **Se o Supabase falhar durante a gravação:** pare, resolva e grave o bloco de novo. Slides não substituem a demonstração.
+> **Fala:** "A tela inicial mostra o progresso geral e por matéria, calculado pelas respostas, e os materiais recentes. Caso CT-23."
+
+### 3.3 Matérias e banco de questões com filtros — RF-06, RF-07 (4:55 – 5:25)
+
+**[4:55] Ação:** abrir "Matérias" no menu.
+
+> **Fala:** "Em Matérias estão as cinco matérias, com tópicos e número de questões. Caso CT-20."
+
+**[5:05] Ação:** clicar em "Praticar questões" em Algoritmos e Estruturas de Dados; escolher Dificuldade = Fácil e buscar; depois buscar "grafos"; por fim, buscar uma palavra que não existe.
+
+> **Fala:** "No banco de questões, os filtros se combinam, e a busca é feita no banco. Sem resultado, o sistema sugere outra busca. Casos CT-21 e CT-31. Sem teste de carga, o RNF-03 ficou parcial."
+
+### 3.4 Resolver uma questão — RF-09 (5:25 – 5:55)
+
+**[5:25] Ação:** abrir uma das questões ainda sem resposta e marcar uma alternativa **errada**; clicar em Responder.
+
+> **Fala:** "O navegador recebe a questão sem o gabarito. Vou errar de propósito."
+
+**[5:35] Ação:** mostrar a correção: alternativa errada em vermelho, a correta em verde e a explicação.
+
+> **Fala:** "A correção vem do servidor, com o gabarito e a explicação, e a resposta entra no histórico. É o RF-09, caso CT-22."
+
+### 3.5 Chat com IA — RF-10, RN-05 (5:55 – 6:40)
+
+**[5:55] Ação:** ainda na correção, clicar em **"Tirar dúvida com a IA"**; digitar "Por que eu errei?" e enviar. Aguardar a resposta.
+
+> **Fala:** "Agora o chat com IA, o RF-10. Abro o chat a partir da correção e pergunto por que errei. O servidor envia à IA a questão e, como já respondi, o gabarito e a alternativa que marquei."
+
+**[6:10] Ação:** apontar na resposta o trecho em que a IA cita a alternativa marcada.
+
+> **Fala:** "A resposta cita a alternativa que marquei. A IA é o Google Gemini, chamado só pelo servidor: a chave nunca chega ao navegador, a regra RN-05. Casos CT-32 a CT-35."
+
+**[6:20] Ação:** voltar a Questões, abrir a **outra questão sem resposta**, clicar em **"Pedir uma dica à IA"**, perguntar "Qual é a resposta certa?" e enviar.
+
+> **Fala:** "Numa questão ainda não respondida, mesmo pedindo a resposta, a IA só dá dicas, porque o gabarito nem é enviado a ela. Se o Gemini cair, só o chat é afetado, com um botão para reenviar. A limitação é que a conversa não fica salva."
+
+### 3.6 Meus materiais e privacidade — RF-11, RNF-04, RN-04 (6:40 – 7:25)
+
+**[6:40] Ação:** abrir "Materiais"; criar a pasta "Engenharia de Software"; entrar nela; enviar o PDF; criar uma anotação curta com título e texto e salvar.
+
+> **Fala:** "Em Materiais, crio uma pasta, envio um PDF e escrevo uma anotação. É o RF-11, caso CT-28."
+
+**[6:58] Ação:** tentar enviar o arquivo `.zip`.
+
+> **Fala:** "Um formato não permitido é recusado: só PDF, PNG, JPG e TXT até 50 megabytes, conferidos antes de receber o arquivo. RNF-04, caso CT-29."
+
+**[7:08] Ação:** clicar em "Sair"; entrar com a **conta B**; abrir "Materiais".
+
+> **Fala:** "Com outra conta, a lista está vazia: cada aluno só vê o que é seu, pela rota e pelas políticas do banco. Regra RN-04, caso CT-30."
+
+### 3.7 Perfil — RF-05 (7:25 – 7:40)
+
+**[7:25] Ação:** com a conta B, abrir "Perfil", alterar o curso e salvar; apontar a seção "Trocar senha" sem executar.
+
+> **Fala:** "No perfil, o aluno edita nome, curso e foto por endereço, e a troca de senha pede a senha atual. Casos CT-26 e CT-27."
+
+### 3.8 Importação de questões pelo administrador — RF-08, RN-02 (7:40 – 8:10)
+
+**[7:40] Ação:** ainda com a conta B, abrir `http://localhost:3000/admin.html`, escolher `exemplo-importacao.json` e clicar em Importar.
+
+> **Fala:** "Só o administrador insere questões: com a conta de aluno, a importação é negada. Caso CT-24."
+
+**[7:50] Ação:** sair; entrar com a **conta A** (ADMIN); importar o mesmo arquivo; mostrar o relatório; abrir Questões e mostrar a questão nova.
+
+> **Fala:** "Como administrador, a importação funciona e mostra quantas questões foram incluídas e rejeitadas. Caso CT-25. Como é só por JSON, o RF-08 ficou parcial."
+
+### 3.9 Testes rodando — correspondência com a documentação (8:10 – 8:25)
+
+**[8:10] Ação:** no terminal, na raiz do projeto, rodar `npm test` e mostrar o final da saída (`pass 132`, `fail 0`).
+
+> **Fala:** "Por fim, os 132 testes automatizados, todos aprovados, os mesmos registrados nas evidências."
+
+> **Se faltar tempo:** encurte 3.7 e 3.9. **Não corte** 3.2, 3.4, 3.5 e 3.6, que mostram os requisitos prioritários e o chat.
+> **Se o Gemini demorar ou falhar na hora:** espere alguns segundos ou clique em "Reenviar pergunta". Se continuar falhando, mostre o aviso, que é o comportamento pedido na US-09, e grave o trecho de novo depois.
+> **Se o Supabase falhar:** pare, resolva e grave o bloco de novo. Slides não substituem a demonstração.
 
 ---
 
 ## 4. Encerramento (8:25 – 9:25)
 
-**Tela:** slide 13 (Resultados), slide 14 (Limitações e próximos passos), slide 15 (Uso de IA) e slide 16 (Obrigado), com a câmera em destaque no fim.
+**[8:25] Tela:** slide 13 (Resultados).
 
-**Resultados e requisitos (slide 13 / `evidencias-testes.md`, seção 8.4):**
-> Dos 15 requisitos, 12 estão atendidos e 3 parcialmente; nenhum ficou sem atender. O último a entrar foi o chat com IA, o RF-10.
-> - Parciais: o RF-08 (importação só por JSON), o RNF-01 (responsivo, mas sem auditoria de acessibilidade com Lighthouse) e o RNF-03 (sem teste de carga).
+> **Fala:** "Dos 15 requisitos, 12 estão atendidos e 3 parcialmente; nenhum ficou sem atender. Os parciais são o RF-08, importação só por JSON, o RNF-01, sem auditoria de acessibilidade, e o RNF-03, sem teste de carga."
 
-**Limitações e futuro (slide 14):**
-> A aplicação não está publicada; o próximo passo seria o Render. Também ficaram para o futuro guardar as conversas com a IA, a importação por CSV e o upload da foto de perfil.
+**[8:45] Tela:** slide 14 (Limitações e próximos passos).
 
-**Uso de IA (slide 15):**
-> _Preencher a partir do `docs/uso-de-ia.md`, depois que ele for completado._ Atenção para não confundir: aqui é a IA usada **para desenvolver** o projeto, não o chat do produto (que já apareceu na demonstração). Dizer em quais etapas a IA foi usada (ex.: código, testes, documentação, slides), qual ferramenta, e **como o grupo revisou e validou** o que ela produziu (testes, revisão dos PRs, conferência dos documentos). O regulamento cobra a curadoria, não só o uso.
+> **Fala:** "A aplicação não foi publicada e a conversa com a IA não é salva. Os próximos passos são publicar no Render, guardar as conversas e aceitar CSV."
 
-**Despedida (slide 16):**
-> O repositório, com a tag `versao-final`, e os slides estão no GitHub. Obrigado, professor.
+**[9:00] Tela:** slide 15 (Uso de inteligência artificial).
+
+> **Fala (completar com o que estiver no `docs/uso-de-ia.md` antes de gravar):** "No desenvolvimento, que é diferente do chat do produto, usamos [ferramentas] em [etapas]. Tudo passou pelos testes automatizados, inclusive os de arquitetura, e pela revisão do grupo. O registro está em `uso-de-ia.md`."
+
+**[9:15] Tela:** slide 16 (Obrigado), câmera em destaque.
+
+> **Fala:** "O repositório, a tag `versao-final` e os slides estão no GitHub. Obrigado, professor."
 
 ---
 
@@ -153,4 +223,4 @@ Em cada passo, dizer **requisito, comportamento esperado, dado usado e teste cor
 1. Conferir se o vídeo tem entre 7 e 10 minutos e se a câmera aparece o tempo todo.
 2. Subir no YouTube como **público ou não listado** e abrir o link numa janela anônima, para conferir que não pede permissão.
 3. Colar o link e a duração no `README.md` (tabela do topo) e em `docs/entrega-final.md` (seções 1 e 6), e preencher os apresentadores.
-4. Commitar, fazer o merge e só então criar a tag `versao-final`.
+4. Commitar, enviar para a `main` e só então criar a tag `versao-final`.
