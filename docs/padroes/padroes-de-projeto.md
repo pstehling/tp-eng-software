@@ -54,7 +54,7 @@ Consequências concretas observadas no projeto:
   - **Adaptee (adaptado):** `SupabaseAuthClient` (`clienteSupabase.auth`, de `@supabase/supabase-js`)
   - **Client:** as rotas `/api/cadastro`, `/api/login`, `/api/recuperar-senha` e `/api/salvar-nova-senha` e a função `obterServicoAutenticacao()` — em `src/server.js` na Sprint 5; desde a Sprint 6, rotas em [`src/rotas/autenticacao.js`](../../src/rotas/autenticacao.js) e função em [`src/app.js`](../../src/app.js) (reorganização arquitetural, ver [`arquitetura.md`](../arquitetura/arquitetura.md))
 - **Requisitos relacionados:** `RF-01`, `RF-02`, `RF-03`, `RN-03`, `RNF-02`
-- **Issue/PR:** `[PREENCHER — Issue de implementação e validação do padrão]` / `[PREENCHER — PR da branch sprint-05]`
+- **Issue/PR:** [#21](https://github.com/pstehling/tp-eng-software/issues/21) (T-05, implementação e validação do padrão) / [PR #29](https://github.com/pstehling/tp-eng-software/pull/29) (branch `sprint-5v1` integrada à `main`)
 
 ---
 
@@ -237,7 +237,7 @@ No teste manual com o Supabase real, cadastrar um e-mail **já confirmado** resp
 
 - **JavaScript não tem interfaces.** `ServicoAutenticacao` é uma classe abstrata verificada em tempo de execução (`new.target`, como já é feito em `ItemDoRepositorio`). Uma implementação que esqueça um método só falha quando ele for chamado; quem garante o contrato são os testes.
 - **A interface foi desenhada com os fluxos do Supabase em mente** (link de confirmação por e-mail, token de sessão na redefinição). Um provedor com fluxo muito diferente poderia exigir mudar a interface, não só criar outro adaptador.
-- **Falha de rede no login continua virando `401 E-mail ou senha incorretos`.** Esse era o comportamento anterior e foi mantido de propósito para não alterar o contrato nesta sprint. Agora a correção ficou localizada (bastaria o adaptador devolver `ERRO_SERVICO` para erros de rede), mas a mudança de comportamento precisa ser decidida pelo grupo — ver item no backlog.
+- **Falha de rede no login continua virando `401 E-mail ou senha incorretos`.** Esse era o comportamento anterior e foi mantido de propósito para não alterar o contrato nesta sprint. Agora a correção ficou localizada (bastaria o adaptador devolver `ERRO_SERVICO` para erros de rede), mas a mudança de comportamento precisa ser decidida pelo grupo — ver item no backlog. *(Atualização: corrigido na Sprint 7 exatamente assim, só no adaptador e na rota de login — T-06, Issue #22, CT-06.)*
 - A tradução ainda usa a mensagem como alternativa quando o erro não tem `code`, para continuar compatível com o Supabase falso de `tests/auth.test.js` e com respostas sem código. Essa alternativa fica restrita ao adaptador.
 
 ---
@@ -252,3 +252,21 @@ No teste manual com o Supabase real, cadastrar um e-mail **já confirmado** resp
 | **Facade** | Discutido na seção 5: a estrutura seria parecida, mas a intenção do problema é conversão de interface, não simplificação de um subsistema complexo. |
 | **Template Method** (validações de cadastro, senha e upload) | As validações em `src/models/` são funções curtas com regras diferentes entre si; não há um algoritmo comum com passos variáveis que justifique uma classe base. |
 | **Decorator / Proxy** (ex.: log ou cache das chamadas de autenticação) | Não há requisito de log, cache ou controle de acesso sobre essas chamadas hoje. |
+
+---
+
+## 8. O mesmo padrão aplicado aos dados (entrega final)
+
+Quando as funcionalidades de estudo foram implementadas (T-09), apareceu o mesmo problema da seção 1: as rotas de questões, perfil e materiais precisariam falar com o banco e o Storage do Supabase, cada uma com a sua forma de consultar e de devolver erros. A solução repetiu o Adapter da PP-01, agora com três interfaces-alvo.
+
+| Papel no Adapter | Participantes | Arquivo |
+|---|---|---|
+| **Target** | `RepositorioQuestoes`, `RepositorioPerfis`, `RepositorioMateriais` (classes abstratas, métodos e objetos do domínio) | [`src/servicos/repositorios.js`](../../src/servicos/repositorios.js) |
+| **Adapter** | `SupabaseRepositorioQuestoes`, `SupabaseRepositorioPerfis`, `SupabaseRepositorioMateriais` | [`src/servicos/adaptador-supabase-dados.js`](../../src/servicos/adaptador-supabase-dados.js) |
+| **Adaptee** | cliente do `@supabase/supabase-js` (`from(...).select/insert/update`, `storage.from(...).upload/download`) | — |
+| **Client** | rotas de [`src/rotas/`](../../src/rotas/) (`inicio.js`, `questoes.js`, `perfil.js`, `materiais.js`), que recebem `obterRepositorios(usuario)` de [`app.js`](../../src/app.js) |  |
+| **Outra implementação do Target** | `RepositorioQuestoesEmMemoria`, `RepositorioPerfisEmMemoria`, `RepositorioMateriaisEmMemoria`, usadas pelos testes | [`src/servicos/repositorios-memoria.js`](../../src/servicos/repositorios-memoria.js) |
+
+**O que o padrão trouxe de novo aqui:** os adaptadores convertem linhas do banco (`alternativa_correta`, `dono_id`) em objetos do domínio (`Questao`, `Pasta`, `Arquivo`) e transformam erro do banco em exceção, tratada pelo app como 500 (DA-05). As rotas foram escritas e testadas inteiras com a implementação em memória (CT-20 a CT-30), sem rede; o adaptador do Supabase tem testes próprios com um cliente falso (CT-31).
+
+**Limitação:** as interfaces foram desenhadas junto com o adaptador do Supabase (o mesmo risco apontado na seção 6 para a autenticação). Por exemplo, `salvarArquivo` recebe o conteúdo inteiro em memória, o que funciona até 50 MB mas não serviria para arquivos muito maiores.

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Banco de questões</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- RF-07 / US-06: busca e filtros combináveis -->
+    <main>
+        <h1>Banco de questões</h1>
+
+        <form id="filtros" class="em-linha" role="search">
+            <label>Matéria
+                <select id="materia" name="materia"><option value="">Todas</option></select>
+            </label>
+            <label>Tópico
+                <select id="topico" name="topico"><option value="">Todos</option></select>
+            </label>
+            <label>Dificuldade
+                <select id="dificuldade" name="dificuldade">
+                    <option value="">Todas</option>
+                    <option value="FACIL">Fácil</option>
+                    <option value="MEDIA">Média</option>
+                    <option value="DIFICIL">Difícil</option>
+                </select>
+            </label>
+            <label>Palavra-chave
+                <input type="search" id="q" name="q" placeholder="ex.: grafos">
+            </label>
+            <button type="submit">Buscar</button>
+        </form>
+
+        <div id="mensagem" role="status" hidden></div>
+        <p id="contagem"></p>
+        <ul id="resultado" class="lista-simples"></ul>
+    </main>
+
+    <script src="/js/sessao.js"></script>
+    <script src="/js/questoes.js"></script>
+</body>
+</html>

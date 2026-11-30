@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Início</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- RF-04 / US-03: saudação, progresso, atalhos e materiais recentes -->
+    <main>
+        <h1 id="saudacao">Olá!</h1>
+        <div id="mensagem" role="alert" hidden></div>
+
+        <section id="primeiros-passos" class="cartao" hidden>
+            <h2>Primeiros passos</h2>
+            <ol>
+                <li>Escolha uma <a href="/materias.html">matéria</a> e veja os tópicos.</li>
+                <li>Resolva algumas <a href="/questoes.html">questões</a>: a correção aparece na hora.</li>
+                <li>Guarde resumos e listas em <a href="/materiais.html">Materiais</a>.</li>
+                <li>Complete seu <a href="/perfil.html">perfil</a> com o seu curso.</li>
+            </ol>
+        </section>
+
+        <h2>Seu progresso</h2>
+        <div class="grade">
+            <div class="cartao">
+                <h3>Questões respondidas</h3>
+                <p class="indicador" id="total">0</p>
+            </div>
+            <div class="cartao">
+                <h3>Acertos</h3>
+                <p class="indicador" id="acertos">0</p>
+            </div>
+            <div class="cartao">
+                <h3>Taxa de acerto</h3>
+                <p class="indicador" id="percentual">0%</p>
+            </div>
+        </div>
+
+        <h2>Matérias ativas</h2>
+        <div id="por-materia" class="grade"></div>
+
+        <h2>Atalhos</h2>
+        <div class="acoes">
+            <a class="botao" href="/questoes.html">Resolver questões</a>
+            <a class="botao botao-secundario" href="/materiais.html">Abrir meus materiais</a>
+        </div>
+
+        <h2>Materiais acessados recentemente</h2>
+        <ul id="recentes" class="lista-simples"></ul>
+    </main>
+
+    <script src="/js/sessao.js"></script>
+    <script src="/js/inicio.js"></script>
+</body>
+</html>

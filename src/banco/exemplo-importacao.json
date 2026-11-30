@@ -1,0 +1,28 @@
+[
+  {
+    "materiaId": "aed",
+    "topicoId": "aed-estruturas",
+    "dificuldade": "FACIL",
+    "enunciado": "Qual estrutura de dados segue a política FIFO (primeiro a entrar, primeiro a sair)?",
+    "alternativas": [
+      { "id": "a", "texto": "Pilha" },
+      { "id": "b", "texto": "Fila" },
+      { "id": "c", "texto": "Árvore" }
+    ],
+    "alternativaCorretaId": "b",
+    "explicacao": "Na fila, a inserção acontece no fim e a remoção no início."
+  },
+  {
+    "materiaId": "bd",
+    "topicoId": "bd-sql",
+    "dificuldade": "MEDIA",
+    "enunciado": "Qual comando remove todas as linhas de uma tabela sem apagar a tabela?",
+    "alternativas": [
+      { "id": "a", "texto": "DROP TABLE" },
+      { "id": "b", "texto": "DELETE FROM sem WHERE" },
+      { "id": "c", "texto": "ALTER TABLE" }
+    ],
+    "alternativaCorretaId": "b",
+    "explicacao": "DELETE sem WHERE apaga todas as linhas e mantém a estrutura; DROP TABLE apaga a tabela inteira."
+  }
+]

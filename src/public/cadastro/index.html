@@ -2,22 +2,39 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Cadastro</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    
-    <form id="form-cadastro">
-        <h2>Criar Conta</h2>
-        <div id="mensagem" style="display: none;"></div>
-        
-        <input type="text" id="nome" placeholder="Nome completo" required>
-        <input type="email" id="email" placeholder="E-mail institucional (@ufla.br ou @estudante.ufla.br)" required>
-        <input type="password" id="senha" placeholder="Senha (mín. 8 caracteres, com letra e número)" required minlength="8">
-        <input type="password" id="confirma-senha" placeholder="Confirmar Senha" required minlength="8">
-        
-        <button type="submit" id="btn-cadastrar">Cadastrar</button>
-        <p>Já tem conta? <a href="/login/index.html">Entrar</a></p>
-    </form>
+<body class="pagina-conta">
+    <header>
+        <nav aria-label="Navegação principal">
+            <a href="/index.html" class="logo">While(estuda)</a>
+        </nav>
+    </header>
+
+    <main>
+        <form id="form-cadastro">
+            <h1>Criar conta</h1>
+            <div id="mensagem" class="mensagem" role="alert" style="display: none;"></div>
+
+            <label>Nome completo
+                <input type="text" id="nome" placeholder="Nome completo" autocomplete="name" required>
+            </label>
+            <label>E-mail institucional
+                <input type="email" id="email" placeholder="@ufla.br ou @estudante.ufla.br" autocomplete="email" required>
+            </label>
+            <label>Senha
+                <input type="password" id="senha" placeholder="Mín. 8 caracteres, com letra e número" autocomplete="new-password" required minlength="8">
+            </label>
+            <label>Confirmar senha
+                <input type="password" id="confirma-senha" placeholder="Repita a senha" autocomplete="new-password" required minlength="8">
+            </label>
+
+            <button type="submit" id="btn-cadastrar">Cadastrar</button>
+            <p>Já tem conta? <a href="/login/index.html">Entrar</a></p>
+        </form>
+    </main>
 
     <script src="./script.js"></script>
 </body>

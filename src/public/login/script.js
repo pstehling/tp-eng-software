@@ -26,6 +26,8 @@ form.addEventListener('submit', async (evento) => {
             msgErro.style.display = 'block';
             btnEntrar.disabled = false;
         } else {
+            // T-08: guarda a sessão (JWT) para as rotas privadas; ver /js/sessao.js
+            if (dados.sessao) guardarSessao(dados.sessao);
             // Credenciais válidas redirecionam para a tela inicial
             window.location.href = dados.redirecionar;
         }

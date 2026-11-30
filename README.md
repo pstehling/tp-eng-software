@@ -1,6 +1,6 @@
-# Trabalho Final de Engenharia de Software - Modelo Oficial 2026/2
+# While(estuda) — Trabalho Final de Engenharia de Software 2026/2
 
-> **Use este repositório como estrutura de trabalho.** Substitua os exemplos e campos marcados com `[PREENCHER]` pelas informações reais do grupo. O professor corrigirá a versão registrada na tag de cada sprint.
+> Plataforma web para estudantes de computação da UFLA resolverem questões por matéria, acompanharem o progresso e organizarem os próprios materiais de estudo. A versão entregue está na tag `versao-final`; cada sprint tem a sua tag (`sprint-01` a `sprint-08`).
 
 ## 1. Identificação do projeto
 
@@ -11,8 +11,8 @@
 | Turma/semestre | Engenharia de Software — 2026/2 |
 | Professor | Prof. Johnatan Oliveira |
 | Link do GitHub Project | [`https://github.com/users/pstehling/projects/2`](https://github.com/users/pstehling/projects/2) |
-| Link da aplicação publicada | `Ainda não publicada — aplicação roda localmente (ver seção 7). Publicação prevista no Render (DA-08, item T-10).` |
-| Link do vídeo final | `[PREENCHER NA ENTREGA FINAL]` |
+| Link da aplicação publicada | Não publicada — a aplicação roda localmente (seção 7). A publicação no Render (DA-08, T-10) não foi feita. |
+| Link do vídeo final | Pendente: será colado aqui depois do envio ao YouTube (ver `docs/entrega-final.md`) |
 
 ### Integrantes
 
@@ -39,21 +39,37 @@
 - `Organização de pastas e arquivos de diretórios para centralização de arquivos e materiais`
 - `Chat com IA que auxilia nas dúvidas e em temas específicos`
 
-**Arquitetura:** cliente/servidor em três camadas (interface no navegador, lógica de negócio em um servidor Node.js monolítico organizado no estilo MVC Web, dados no Supabase), com as regras de dependência entre camadas verificadas por testes automatizados. Diagramas, decisões (DA-01 a DA-08) e riscos em [`docs/arquitetura/arquitetura.md`](docs/arquitetura/arquitetura.md).
+**O que a versão final faz:**
+
+| Funcionalidade | Requisito | Página |
+|---|---|---|
+| Cadastro com e-mail institucional, confirmação por e-mail e recuperação de senha | RF-01, RF-03 | `cadastro/`, `recuperar-senha/` |
+| Login com sessão (JWT) renovada automaticamente e logout | RF-02, RNF-02 | `login/`, botão "Sair" |
+| Tela inicial com saudação, progresso geral e por matéria, atalhos e materiais recentes | RF-04 | `inicio.html` |
+| Perfil (nome, curso, foto por endereço) e troca de senha | RF-05 | `perfil.html` |
+| Matérias com tópicos e quantidade de questões | RF-06 | `materias.html` |
+| Banco de questões com filtros por matéria, tópico, dificuldade e palavra-chave | RF-07 | `questoes.html` |
+| Importação de questões em lote (JSON) por administrador | RF-08 | `admin.html` |
+| Resolução com correção na hora, gabarito, explicação e histórico | RF-09 | `questao.html` |
+| Pastas, anotações e upload de PDF/PNG/JPG/TXT até 50 MB, visíveis só para o dono | RF-11, RNF-04 | `materiais.html` |
+
+**Não implementado:** chat com IA (RF-10), importação por CSV (parte do RF-08) e publicação (T-10). Lista completa de limitações em [`docs/testes/evidencias-testes.md`](docs/testes/evidencias-testes.md), seção 8.5.
+
+**Arquitetura:** cliente/servidor em três camadas (interface no navegador, lógica de negócio em um servidor Node.js monolítico organizado no estilo MVC Web, dados no Supabase), com as regras de dependência entre camadas verificadas por testes automatizados. Diagramas, decisões (DA-01 a DA-09) e riscos em [`docs/arquitetura/arquitetura.md`](docs/arquitetura/arquitetura.md).
 
 **Tecnologias:**
 
 | Camada | Tecnologia | Observação |
 |---|---|---|
 | Backend | Node.js 20+ + Express 4 | Desde a Sprint 6, organizado em `src/app.js` (montagem), `src/config.js` (ambiente), `src/rotas/` (API), `src/servicos/` (serviços externos) e `src/models/` (domínio); `src/server.js` só inicia o servidor. |
-| Frontend | HTML, CSS e JavaScript (estático, servido pelo Express) | Páginas em `src/public/` (início, materiais, cadastro, login e recuperação de senha). Poderá evoluir para um framework (ex.: React) nas próximas sprints, conforme necessidade. |
-| Autenticação/Segurança | Supabase Auth (hash de senha e sessão JWT) | Implementado na Sprint 3 ([PR #15](https://github.com/pstehling/tp-eng-software/pull/15)); as regras de domínio ficam em `src/models/usuario.js`. |
-| Persistência de dados | Supabase Auth para usuários; PostgreSQL e Storage do Supabase para questões e materiais (decidido, a implementar) | Questões e materiais (RF-07, RF-11) ainda não são persistidos; decisão DA-07 em `docs/arquitetura/arquitetura.md` (item T-09). |
-| IA / Chat contextualizado | API externa de IA (provedor a definir) | Chave mantida apenas no backend, conforme RN-05. |
+| Frontend | HTML, CSS e JavaScript (estático, servido pelo Express) | Páginas em `src/public/`; `src/public/js/sessao.js` guarda a sessão e chama a API. Sem framework (DA-02). |
+| Autenticação/Segurança | Supabase Auth (hash de senha e sessão JWT) | Implementado na Sprint 3 ([PR #15](https://github.com/pstehling/tp-eng-software/pull/15)); rotas privadas protegidas por JWT desde a entrega final (`src/rotas/autenticar.js`, DA-09). |
+| Persistência de dados | PostgreSQL e Storage do Supabase, com Row Level Security | Esquema em `src/banco/esquema.sql`, 30 questões iniciais em `src/banco/dados-iniciais.sql` (DA-07). |
+| IA / Chat contextualizado | Não implementado | Só as regras de domínio existem (`src/models/conversa.js`); exige contratar um provedor de IA. |
 | Testes | `node:test` (nativo do Node.js) | Ver `tests/`. |
 | Integração contínua | GitHub Actions | Workflow em `.github/workflows/ci.yml`, roda `npm test` a cada push/PR na `main`. |
 
-> Revisada na Sprint 6. A justificativa de cada tecnologia e a relação com os requisitos não funcionais estão em [`docs/arquitetura/arquitetura.md`](docs/arquitetura/arquitetura.md), seções 5 e 7.
+> Revisada na entrega final. A justificativa de cada tecnologia e a relação com os requisitos não funcionais estão em [`docs/arquitetura/arquitetura.md`](docs/arquitetura/arquitetura.md), seções 5 e 7.
 
 ## 3. Comece por aqui
 
@@ -119,17 +135,19 @@ Cada sprint vale **2,5 pontos**:
 │   │   └── evidencias-testes.md
 │   ├── reunioes/
 │   ├── evidencias/
+│   ├── apresentacao/      # slides da apresentação final (PDF e HTML)
 │   ├── sprints/sprint-01.md ... sprint-08.md
 │   └── entrega-final.md
-├── slides/
-├── src/
+├── rubrica/autoavaliacao-entregas.md
+├── slides/            # aponta para docs/apresentacao/
+├── src/               # aplicação (inclui src/banco/ com os scripts SQL)
 ├── tests/
 └── scripts/validar_repositorio.py
 ```
 
 ## 7. Execução da aplicação
 
-A aplicação é um servidor **Node.js + Express** que serve as páginas de `src/public/` e expõe a API de autenticação (Supabase Auth). Pré-requisito: Node.js 20 ou superior.
+A aplicação é um servidor **Node.js + Express** que serve as páginas de `src/public/` e a API em `/api`, usando o Supabase (Auth, PostgreSQL e Storage). Pré-requisitos: Node.js 20 ou superior e um projeto no Supabase.
 
 Os comandos abaixo funcionam **na raiz do repositório** (desde a Sprint 6). Dentro de `src/`, continuam valendo `npm install`, `npm start` e `npm test`.
 
@@ -137,8 +155,10 @@ Os comandos abaixo funcionam **na raiz do repositório** (desde a Sprint 6). Den
 npm run instalar             # instala as dependências de src/
 cp src/.env.example src/.env # preencha SUPABASE_URL e SUPABASE_ANON_KEY
 npm start                    # http://localhost:3000
-npm test                     # 60 testes automatizados em tests/ (ver docs/testes/plano-de-testes.md)
+npm test                     # 106 testes automatizados em tests/ (ver docs/testes/plano-de-testes.md)
 ```
+
+**Preparar o banco (uma vez):** no painel do Supabase, abra o *SQL Editor* e rode [`src/banco/esquema.sql`](src/banco/esquema.sql) e depois [`src/banco/dados-iniciais.sql`](src/banco/dados-iniciais.sql). Para usar a importação de questões, torne um usuário administrador com o `update` comentado no fim do `esquema.sql`. Em *Authentication > URL Configuration*, cadastre `http://localhost:3000` como URL permitida.
 
 Para conferir a configuração, acesse `http://localhost:3000/api/status`: o campo `servicos.autenticacao` deve ser `"configurado"`. Sem o `.env`, as páginas abrem normalmente, mas cadastro e login respondem que o serviço de autenticação não está configurado. A suíte completa de testes roda sem internet nem `.env` e é explicada em [`tests/README.md`](tests/README.md), [`docs/testes/plano-de-testes.md`](docs/testes/plano-de-testes.md) e [`docs/testes/evidencias-testes.md`](docs/testes/evidencias-testes.md). Detalhes em [`src/README.md`](src/README.md) e na seção 8 de [`docs/arquitetura/arquitetura.md`](docs/arquitetura/arquitetura.md).
 
@@ -158,9 +178,9 @@ Até **30/11/2026**, o repositório deve estar consolidado na tag `versao-final`
 
 - código-fonte e instruções de execução;
 - todos os artefatos atualizados;
-- slides utilizados, dentro de `slides/`;
+- slides utilizados, em `docs/apresentacao/` (PDF e fonte HTML; ver `slides/README.md`);
 - link do vídeo no YouTube, público ou não listado;
-- vídeo de no máximo **10 minutos**;
+- vídeo com duração entre **7 e 10 minutos**;
 - explicação inicial da documentação e da organização do repositório;
 - demonstração das principais funcionalidades;
 - compartilhamento legível da tela com a execução do sistema;

@@ -99,7 +99,7 @@ Nesta sprint ainda não há requisitos funcionais formalizados (isso é entregue
 - **Critérios atendidos:** Problema delimitado com público e contexto; proposta de valor e escopo inicial definidos; integrantes registrados; estrutura executável presente no repositório.
 - **Itens não concluídos:** 
 - **Motivo das pendências:** O grupo concentrou o esforço na documentação, no backlog e na criação das issues/Project; a criação da tag ainda não foi feita.
-- **Feedback recebido e ajustes:** `[PREENCHER após a revisão/correção desta sprint]`
+- **Feedback recebido e ajustes:** não há feedback do professor registrado no repositório (campo revisado na consolidação final, 29/11/2026).
 
 ## 8. Retrospectiva e próxima sprint
 

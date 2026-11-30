@@ -1,6 +1,6 @@
 # Plano de testes
 
-> **Artefato central da Sprint 7.** Este documento define a estratégia, o escopo, as prioridades baseadas em riscos, a especificação formal dos casos de teste (`CT-01` a `CT-15`), os critérios de aprovação e o registro das primeiras execuções verificáveis da aplicação While(estuda).
+> **Artefato central da Sprint 7.** Este documento define a estratégia, o escopo, as prioridades baseadas em riscos, a especificação formal dos casos de teste (`CT-01` a `CT-15`), os critérios de aprovação e o registro das primeiras execuções verificáveis da aplicação While(estuda). A seção 8 acrescenta os casos `CT-16` a `CT-31`, da entrega final.
 
 ---
 
@@ -26,7 +26,7 @@ Planejar e executar os testes da aplicação While(estuda), estabelecendo a rast
 O fluxo de autenticação e contas é a porta de entrada da plataforma e pré-requisito mandatório para as áreas restritas e funcionalidades de estudo (`RF-04` em diante). Além disso, é o fluxo com implementação completa em todas as camadas (frontend em `src/public/`, API em `src/rotas/`, regras de domínio em `src/models/` e serviço externo adaptado em `src/servicos/`), onde os maiores riscos operacionais (`R-01` de indisponibilidade e `R-03` de autorização) se concentram.
 
 ### 1.4 O que não é testado neste ciclo (e justificativa)
-- **Telas e rotas ainda não implementadas (`RF-04` a `RF-11`):** As regras de negócio dessas entidades já são validadas nos testes de unidade de domínio (`tests/models.test.js`), porém a interface gráfica e os controladores REST ainda estão como planejados no backlog (débitos arquiteturais `T-08` e `T-09`).
+- **Telas e rotas ainda não implementadas na Sprint 7 (`RF-04` a `RF-11`; testadas na entrega final, seção 8):** As regras de negócio dessas entidades já são validadas nos testes de unidade de domínio (`tests/models.test.js`), porém a interface gráfica e os controladores REST ainda estão como planejados no backlog (débitos arquiteturais `T-08` e `T-09`).
 - **Auditoria visual com Lighthouse (`RNF-01`) e testes de carga distribuída (`RNF-03`):** Alocados para a Sprint 8 (consolidação, ampliação e análise final dos resultados), após a definição da infraestrutura de publicação (`T-10`).
 
 ---
@@ -289,7 +289,8 @@ Execução realizada em **16/11/2026** no commit da branch `sprint-07` com o Nod
 | `CT-03` | `RF-01`, `US-02` | **Aprovado** | N/A | **Aprovado** | [`docs/evidencias/sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
 | `CT-04` | `RF-02`, `RN-03` | **Aprovado** | N/A | **Aprovado** | [`docs/evidencias/sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
 | `CT-05` | `RF-02`, `US-01` | **Aprovado** | N/A | **Aprovado** | [`docs/evidencias/sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
-| `CT-06` | `RF-02`, `R-01` | **Reprovado** *(devolvia 401)* | [#22](https://github.com/pstehling/tp-eng-software/issues/22) (`T-06`) | **Aprovado** *(agora devolve 503)* | Falha: [`sprint-07-testes-defeito-ct06.txt`](../evidencias/sprint-07-testes-defeito-ct06.txt) · Correção: [`sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) || `CT-07` | `RF-02`, `US-01` | **Aprovado** | N/A | **Aprovado** | [`docs/evidencias/sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
+| `CT-06` | `RF-02`, `R-01` | **Reprovado** *(devolvia 401)* | [#22](https://github.com/pstehling/tp-eng-software/issues/22) (`T-06`) | **Aprovado** *(agora devolve 503)* | Falha: [`sprint-07-testes-defeito-ct06.txt`](../evidencias/sprint-07-testes-defeito-ct06.txt) · Correção: [`sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
+| `CT-07` | `RF-02`, `US-01` | **Aprovado** | N/A | **Aprovado** | [`docs/evidencias/sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
 | `CT-08` | `RF-03`, `US-02` | **Aprovado** | N/A | **Aprovado** | [`docs/evidencias/sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
 | `CT-09` | `RF-03` | **Aprovado** | N/A | **Aprovado** | [`docs/evidencias/sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
 | `CT-10` | `RF-01`, `RF-03` | **Aprovado** | N/A | **Aprovado** | [`docs/evidencias/sprint-07-testes-depois.txt`](../evidencias/sprint-07-testes-depois.txt) |
@@ -322,3 +323,234 @@ cd src
 npm install
 npm test
 ```
+
+---
+
+## 8. Ciclo de testes da entrega final (CT-16 a CT-31)
+
+Na entrega final foram implementadas as rotas privadas (T-08) e as funcionalidades de estudo (T-09, T-13). O escopo de testes cresceu na mesma proporção: cada rota nova tem casos automatizados de integração, e o adaptador de dados tem testes de unidade com um cliente falso. Os casos seguem o mesmo formato da seção 4.
+
+**Fora do escopo deste ciclo, com justificativa:** testes contra o banco real do Supabase (exigem o projeto configurado e rede; os scripts SQL foram conferidos por leitura, não executados nesta máquina), auditoria Lighthouse (`RNF-01`) e teste de carga (`RNF-03`), que continuam sem ferramenta configurada no projeto, e o chat com IA (`RF-10`), que não foi implementado.
+
+### CT-16 — Rotas privadas exigem JWT válido
+- **Requisitos:** `RNF-02`, `T-08` ([#24](https://github.com/pstehling/tp-eng-software/issues/24)), `DA-09`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** token `token-ana` (válido); `adulterado` (inválido); cabeçalho sem a palavra `Bearer`.
+- **Passos:**
+  1. Chamar `GET /api/inicio`, `/api/materias`, `/api/questoes`, `/api/perfil` e `/api/materiais` sem token.
+  2. Repetir com token inválido e com o cabeçalho sem `Bearer`.
+  3. Repetir com o token válido.
+- **Resultado esperado:** Sem token ou com token inválido, todas respondem `401` com `sucesso: false`; com o token válido, `200`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/sessao.test.js`](../../tests/sessao.test.js).
+
+---
+
+### CT-17 — Provedor fora do ar durante a validação do token
+- **Requisitos:** `RNF-02`, `R-01`, lição do `T-06`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora). O serviço falso é colocado em modo "indisponível".
+- **Dados de teste:** token `token-ana`.
+- **Passos:**
+  1. Chamar `GET /api/materias` com o token válido enquanto o provedor está indisponível.
+- **Resultado esperado:** Resposta `503` (serviço indisponível), e não `401` (sessão expirada).
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/sessao.test.js`](../../tests/sessao.test.js).
+
+---
+
+### CT-18 — Login devolve a sessão; sessão é renovada
+- **Requisitos:** `RF-02`, `US-01`, `DA-09`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** Ana (`ana@estudante.ufla.br` / `senhaSegura1`); token de renovação válido e `x` (inválido).
+- **Passos:**
+  1. `POST /api/login` com as credenciais da Ana.
+  2. `POST /api/sessao/renovar` com o token de renovação devolvido.
+  3. Repetir a renovação com `x`.
+- **Resultado esperado:** Login `200` com `redirecionar: "/inicio.html"` e `sessao.tokenAcesso`; renovação `200` com sessão nova; token desconhecido `401`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/sessao.test.js`](../../tests/sessao.test.js).
+
+---
+
+### CT-19 — Logout
+- **Requisitos:** `RF-02`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** token da Ana e o token de renovação dela.
+- **Passos:**
+  1. `POST /api/logout` com o token e o token de renovação.
+  2. `POST /api/logout` sem nenhum token.
+- **Resultado esperado:** Ambos `200` com `redirecionar` para o login; no primeiro, o serviço de autenticação recebe a chamada `sair`. O adaptador real usa um cliente isolado para `setSession` e `signOut`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/sessao.test.js`](../../tests/sessao.test.js).
+
+---
+
+### CT-20 — Matérias com tópicos e contagem de questões
+- **Requisitos:** `RF-06`, `US-05`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora). Duas matérias (AED, BD) e três questões de exemplo.
+- **Dados de teste:** —
+- **Passos:**
+  1. `GET /api/materias` com o token da Ana.
+- **Resultado esperado:** AED aparece com 2 questões e os tópicos Ordenação e Grafos.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/questoes.test.js`](../../tests/questoes.test.js).
+
+---
+
+### CT-21 — Banco de questões com filtros combinados
+- **Requisitos:** `RF-07`, `US-06`, `RNF-03`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** `materia=aed`; `materia=aed&dificuldade=DIFICIL`; `q=join`; `materia=bd&dificuldade=FACIL`; `dificuldade=FACILIMA`.
+- **Passos:**
+  1. Buscar com cada combinação de filtros.
+- **Resultado esperado:** Só as questões que atendem a todos os filtros (q1+q2; q2; q3); busca sem resultado devolve `total: 0` e a mensagem "Nenhuma questão encontrada..."; dificuldade inválida `400`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/questoes.test.js`](../../tests/questoes.test.js).
+
+---
+
+### CT-22 — Resolver questão: correção, gabarito, explicação e histórico
+- **Requisitos:** `RF-09`, `US-08`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** questão q1 (gabarito `b`); respostas `a` (errada), `b` (certa) e `z` (inexistente).
+- **Passos:**
+  1. `GET /api/questoes/q1`.
+  2. `POST /api/questoes/q1/respostas` com `a`, depois com `b`.
+  3. Responder com `z`.
+- **Resultado esperado:** A questão chega sem gabarito nem explicação; a resposta `a` devolve `correta: false`, `alternativaCorretaId: "b"` e a explicação; `b` devolve `correta: true`; as duas ficam no histórico; `z` recebe `400`; questão inexistente `404`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/questoes.test.js`](../../tests/questoes.test.js).
+
+---
+
+### CT-23 — Tela inicial com progresso por usuário
+- **Requisitos:** `RF-04`, `US-03`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** Ana responde q1 (certa), q2 (errada) e q3 (certa); Bruno não responde nada.
+- **Passos:**
+  1. `GET /api/inicio` antes e depois das respostas da Ana.
+  2. `GET /api/inicio` com o token do Bruno.
+- **Resultado esperado:** Primeiro acesso com `primeiroAcesso: true`; depois, progresso `3 respondidas, 2 acertos, 67%` e AED com 50%; o progresso da Ana não aparece para o Bruno.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/questoes.test.js`](../../tests/questoes.test.js).
+
+---
+
+### CT-24 — Estudante não importa questões
+- **Requisitos:** `RF-08`, `RN-02`, `US-07` (critério 2)
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** uma questão válida.
+- **Passos:**
+  1. `POST /api/admin/questoes` com o token da Ana.
+- **Resultado esperado:** Resposta `403`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/questoes.test.js`](../../tests/questoes.test.js).
+
+---
+
+### CT-25 — Importação em lote com relatório
+- **Requisitos:** `RF-08`, `RN-02`, `US-07` (critério 1)
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** lote com 1 questão válida, 1 com gabarito inexistente e 1 com matéria inexistente; lote só com questão inválida.
+- **Passos:**
+  1. `POST /api/admin/questoes` com o token da Monitora.
+  2. Buscar `q=FIFO`.
+  3. Enviar o lote só com inválida.
+- **Resultado esperado:** Primeiro lote `201` com relatório `recebidas: 3, incluidas: 1, rejeitadas: índices 1 e 2`; a questão válida aparece na busca; lote sem válidas `400`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/questoes.test.js`](../../tests/questoes.test.js).
+
+---
+
+### CT-26 — Ver e editar o perfil
+- **Requisitos:** `RF-05`, `US-04` (critério 1), `RN-02`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** nome `Ana S.`, curso e avatar `https://...`; dados inválidos (nome `A`, avatar `javascript:...`); tentativa de enviar `papel: ADMIN`.
+- **Passos:**
+  1. `GET /api/perfil`.
+  2. `PUT /api/perfil` com dados válidos e conferir a tela inicial.
+  3. Enviar dados inválidos e o campo `papel`.
+- **Resultado esperado:** Perfil criado no primeiro acesso como ESTUDANTE; edição reflete em `/api/inicio`; dados inválidos `400` com 2 erros; o papel não muda.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/perfil.test.js`](../../tests/perfil.test.js).
+
+---
+
+### CT-27 — Trocar a senha exigindo a senha atual
+- **Requisitos:** `RF-05`, `US-04` (critério 2)
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** senha atual errada; nova senha fraca (`curta`); troca válida para `novaSenha9`.
+- **Passos:**
+  1. `POST /api/perfil/senha` em cada situação.
+  2. Entrar com a senha nova.
+- **Resultado esperado:** Senha atual errada `400` ("Senha atual incorreta"); senha fraca `400`; troca válida `200` e login com a senha nova funciona.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/perfil.test.js`](../../tests/perfil.test.js).
+
+---
+
+### CT-28 — Pastas e anotações
+- **Requisitos:** `RF-11`, `US-10`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** pasta "Cálculo I"; anotação "Limites" dentro dela; anotação "Grafos" editada; pasta com nome em branco.
+- **Passos:**
+  1. Criar a pasta e a anotação dentro dela; listar a raiz e a pasta.
+  2. Ler e editar a anotação.
+  3. Criar pasta com nome em branco.
+- **Resultado esperado:** Criações `201`; a raiz mostra só a pasta; a pasta mostra a anotação; leitura e edição `200`; nome em branco `400`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/materiais.test.js`](../../tests/materiais.test.js).
+
+---
+
+### CT-29 — Upload: arquivo válido, formato proibido e limite de 50 MB
+- **Requisitos:** `RF-11`, `RNF-04`, `US-10` (critérios 1 e 2)
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** PDF pequeno "Lista 1.pdf"; arquivo `application/x-msdownload`; requisição declarando 50 MB + 1 byte sem enviar o corpo.
+- **Passos:**
+  1. Enviar o PDF e baixá-lo.
+  2. Enviar o executável.
+  3. Enviar só o cabeçalho do arquivo grande.
+- **Resultado esperado:** PDF `201` e download idêntico com `Content-Type: application/pdf` (e aparece nos recentes da tela inicial); executável `415`; arquivo grande `413` respondido antes de receber o corpo.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/materiais.test.js`](../../tests/materiais.test.js).
+
+---
+
+### CT-30 — Privacidade dos materiais
+- **Requisitos:** `RN-04`, `RF-11`
+- **Pré-condições:** Aplicação montada com o serviço de autenticação falso e os repositórios em memória de `tests/apoio/aplicacao.js` (contas: Ana e Bruno, estudantes; Monitora, administradora).
+- **Dados de teste:** pasta e arquivo da Ana; requisições com o token do Bruno.
+- **Passos:**
+  1. Bruno lista, abre a pasta, baixa o arquivo, cria pasta dentro e tenta apagar a pasta da Ana.
+  2. Ana apaga uma pasta com conteúdo.
+- **Resultado esperado:** Para o Bruno: lista vazia e `404` em todas as tentativas; para a Ana: `200`, e o conteúdo da pasta é apagado junto. Um id que não é UUID responde `404` (e não erro do banco), e um nome de arquivo com codificação malformada responde `400`.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/materiais.test.js`](../../tests/materiais.test.js).
+
+---
+
+### CT-31 — Adaptador de dados do Supabase
+- **Requisitos:** `DA-07`, `RF-07`, `RF-11`, `RN-04`, `RNF-03`
+- **Pré-condições:** Cliente falso que registra as consultas montadas (sem rede).
+- **Dados de teste:** filtros `materia=aed`, `dificuldade=FACIL`, `q=50%_off`; erro do banco; upload que falha ao gravar o registro.
+- **Passos:**
+  1. Listar questões com filtros; obter questão com erro do banco.
+  2. Listar materiais; salvar arquivo com e sem falha no registro.
+- **Resultado esperado:** Filtros viram `eq`/`ilike` (com `%` e `_` escapados); erro do banco vira exceção (500 no app); toda consulta de materiais filtra por `dono_id`; o arquivo vai para `<dono>/<id>` no bucket `materiais` e é removido se o registro falhar.
+- **Tipo:** Automatizado.
+- **Arquivo de automação:** [`tests/adaptador-dados.test.js`](../../tests/adaptador-dados.test.js).
+
+---
+
+### 8.1 Critérios de aprovação da entrega final
+
+1. Todos os 106 testes automatizados aprovados (`pass 106 / fail 0`), incluindo os 60 das Sprints anteriores.
+2. Os 7 testes de regras de arquitetura (CT-12, CT-13) aprovados sem nenhuma exceção nova: as rotas novas não importam o Supabase, e o frontend novo só chama `/api/`.
+3. Toda rota privada coberta por pelo menos um caso com token e um sem token (CT-16).
+
+### 8.2 Execução
+
+Execução em **29/11/2026**, Node.js v24.11.0, na branch `main` com as alterações da entrega final: **106 testes, 106 aprovados, 0 reprovados**. Saída completa em [`docs/evidencias/entrega-final-testes.txt`](../evidencias/entrega-final-testes.txt). Resultados por caso em [`evidencias-testes.md`](evidencias-testes.md), seção 8.
+
+Os arquivos de teste passaram a rodar um de cada vez (`--test-concurrency=1` em `src/package.json`). Com os 12 arquivos em paralelo, numa máquina Windows lenta, houve falhas intermitentes `ECONNRESET` em testes antigos de login: a conexão reaproveitada pelo `fetch` era fechada pelo servidor durante a espera. Em sequência, a suíte passou em todas as execuções.

@@ -3,7 +3,10 @@
 - **Data de entrega:** 26/10/2026
 - **Pontuação:** 2,5 pontos
 - **Tag obrigatória:** `sprint-05`
-- **Responsável por conferir este arquivo:** `[PREENCHER]`
+- **Responsável por conferir este arquivo:** @pstehling
+
+> **Campos completados na consolidação final (29/11/2026)**, a partir do histórico do git e dos documentos da sprint. A tag `sprint-05` não foi alterada; o que mudou foi só este arquivo na `main` (regulamento, seção 7.3).
+
 
 ## 1. Pergunta que esta sprint deve responder
 
@@ -69,23 +72,23 @@ npm start    # http://localhost:3000 — cadastro, login e recuperação de senh
 
 | Issue | Descrição | Responsável | Critério de aceitação/conclusão | Situação |
 |---|---|---|---|---|
-| `[#21]` | T-05 — Aplicar o padrão Adapter à autenticação | `[PREENCHER]` | Rotas sem chamadas diretas ao Supabase; erros identificados por código; testes anteriores sem alteração passando; documentação do padrão | Concluída |
-| `[#22]` | T-06 — Diferenciar falha de comunicação de credenciais inválidas no login | `[PREENCHER]` | `[PREENCHER]` | Pendente (débito registrado) |
+| [#21](https://github.com/pstehling/tp-eng-software/issues/21) | T-05 — Aplicar o padrão Adapter à autenticação | @pstehling | Rotas sem chamadas diretas ao Supabase; erros identificados por código; testes anteriores sem alteração passando; documentação do padrão | Concluída |
+| [#22](https://github.com/pstehling/tp-eng-software/issues/22) | T-06 — Diferenciar falha de comunicação de credenciais inválidas no login | — (sem responsável nesta sprint; feito por @gabrielrooocha na Sprint 7) | Falha de rede ou do provedor no login responde `503`, e não `401`; mudança restrita ao adaptador e à rota | Pendente (débito registrado); concluído na Sprint 7 |
 
 ### Acompanhamento
 
-- **GitHub Project:** `[link filtrado ou visão da sprint]`
-- **Reuniões/decisões:** `[links para docs/reunioes/]`
-- **Impedimentos:** `[PREENCHER]`
-- **Mudanças de escopo:** `[PREENCHER]` — observação: T-06 foi identificado durante a sprint e registrado no backlog, sem ser implementado.
+- **GitHub Project:** [https://github.com/users/pstehling/projects/2](https://github.com/users/pstehling/projects/2)
+- **Reuniões/decisões:** nenhuma reunião desta sprint foi registrada em `docs/reunioes/`.
+- **Impedimentos:** em 26/10/2026 o endereço do projeto Supabase deixou de resolver (`ENOTFOUND`) e o cadastro parou até o projeto voltar; o caso virou o risco R-01 em `docs/arquitetura/arquitetura.md`.
+- **Mudanças de escopo:** T-06 foi identificado durante a sprint e registrado no backlog, sem ser implementado.
 
 ## 6. GitHub, documentação e rastreabilidade — 0,50 ponto
 
 | Tipo de evidência | Link | O que comprova |
 |---|---|---|
-| Issue | `[link]` | Tarefa T-05 de implementação e validação do padrão |
-| Pull Request | `[link]` | Revisão e integração da branch `sprint-05` |
-| Commit | `[link]` | Refatoração com o padrão Adapter |
+| Issue | [#21](https://github.com/pstehling/tp-eng-software/issues/21) | Tarefa T-05 de implementação e validação do padrão |
+| Pull Request | [#29](https://github.com/pstehling/tp-eng-software/pull/29) | Integração da branch `sprint-5v1` na `main` (feita em 09/11/2026, depois do prazo desta sprint) |
+| Commit | [`83d132c`](https://github.com/pstehling/tp-eng-software/commit/83d132c), [`53f0ae0`](https://github.com/pstehling/tp-eng-software/commit/53f0ae0) | Refatoração com o padrão Adapter; correção do cadastro de e-mail já existente |
 | Código/arquivo | [`src/servicos/`](https://github.com/pstehling/tp-eng-software/tree/sprint-05/src/servicos) · [antes (`server.js` em `8e34340`)](https://github.com/pstehling/tp-eng-software/blob/8e343400d24fbd62b958910466039cedefdacfa2/src/server.js#L59) | Participantes do padrão e código anterior à mudança |
 | Teste/captura/relatório | [`tests/adaptador-autenticacao.test.js`](https://github.com/pstehling/tp-eng-software/blob/sprint-05/tests/adaptador-autenticacao.test.js), [saída antes](https://github.com/pstehling/tp-eng-software/blob/sprint-05/docs/evidencias/sprint-05-testes-antes.txt), [saída depois](https://github.com/pstehling/tp-eng-software/blob/sprint-05/docs/evidencias/sprint-05-testes-depois.txt) | Comportamento preservado (33/33 → 45/45) |
 
@@ -99,17 +102,17 @@ npm start    # http://localhost:3000 — cadastro, login e recuperação de senh
 
 ## 7. Revisão do incremento
 
-- **O que foi demonstrado:** `[PREENCHER]`
-- **Critérios atendidos:** `[PREENCHER]`
-- **Itens não concluídos:** T-06 (débito técnico registrado); regeneração da imagem `03-sequencia-cadastro-login.png`; teste ponta a ponta com o Supabase real `[PREENCHER — confirmar se foi feito]`.
-- **Motivo das pendências:** `[PREENCHER]`
-- **Feedback recebido e ajustes:** no teste manual com o Supabase real, o cadastro de e-mail já confirmado respondia 201 em vez de 409 (defeito anterior à sprint). Corrigido no adaptador, com teste novo — ver seção 6.1 de `docs/padroes/padroes-de-projeto.md`. `[PREENCHER — demais feedbacks]`
+- **O que foi demonstrado:** suíte de testes antes e depois da refatoração (33/33 → 45/45) e o fluxo de cadastro e login executado no navegador contra o Supabase real, que revelou o defeito do e-mail já cadastrado descrito abaixo.
+- **Critérios atendidos:** as rotas deixaram de chamar o Supabase diretamente; os erros passaram a ser identificados por código; os 33 testes anteriores passaram sem alteração; o padrão está documentado com problema, alternativas, participantes e trade-offs.
+- **Itens não concluídos:** T-06 (débito técnico registrado); regeneração da imagem `03-sequencia-cadastro-login.png`; o teste com o Supabase real foi feito pelo @pstehling (ver "Feedback").
+- **Motivo das pendências:** o T-06 mudaria o comportamento já entregue do login, e a sprint tinha como regra preservar o contrato; ficou para quando o grupo decidisse (foi feito na Sprint 7). A imagem do diagrama dependia de ferramenta para gerar o PNG (regenerada na entrega final).
+- **Feedback recebido e ajustes:** no teste manual com o Supabase real, o cadastro de e-mail já confirmado respondia 201 em vez de 409 (defeito anterior à sprint). Corrigido no adaptador, com teste novo — ver seção 6.1 de `docs/padroes/padroes-de-projeto.md`. Não há outro feedback registrado no repositório.
 
 ## 8. Retrospectiva e próxima sprint
 
-- **Funcionou bem:** `[PREENCHER]`
-- **Precisa melhorar:** `[PREENCHER]`
-- **Ação concreta para a próxima sprint:** `[PREENCHER]`
+- **Funcionou bem:** testar com o Supabase real, além dos testes automatizados, encontrou um defeito que os dublês não mostravam (e-mail já cadastrado respondendo 201).
+- **Precisa melhorar:** a branch da sprint (`sprint-5v1`) só foi integrada à `main` e marcada com a tag depois do prazo, e o trabalho ficou concentrado em uma pessoa.
+- **Ação concreta para a próxima sprint:** abrir o PR e criar a tag no dia da entrega, e dividir as tarefas em Issues com responsável (feito na Sprint 6, com as Issues #21 a #27).
 
 ## 9. O que não será considerado suficiente
 
@@ -119,6 +122,6 @@ npm start    # http://localhost:3000 — cadastro, login e recuperação de senh
 
 ## 10. Links enviados no UFLA Virtual
 
-- **Tag `sprint-05`:** `[COLAR LINK]`
-- **Este arquivo na tag:** `[COLAR LINK]`
-- **Observação adicional:** `[quando necessária]`
+- **Tag `sprint-05`:** https://github.com/pstehling/tp-eng-software/releases/tag/sprint-05
+- **Este arquivo na tag:** https://github.com/pstehling/tp-eng-software/blob/sprint-05/docs/sprints/sprint-05.md
+- **Observação adicional:** a tag aponta para o merge do [PR #29](https://github.com/pstehling/tp-eng-software/pull/29) (`bc863e8`), criado em 09/11/2026; até então a Sprint 5 só existia na branch `sprint-5v1`.

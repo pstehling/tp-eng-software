@@ -4,31 +4,31 @@
 
 - [ ] A branch `main` contém a versão final revisada.
 - [ ] A tag `versao-final` foi criada e enviada ao GitHub.
-- [ ] O `README.md` descreve a versão realmente implementada.
+- [x] O `README.md` descreve a versão realmente implementada.
 - [ ] As instruções de instalação e execução foram testadas por outra pessoa.
-- [ ] Não há senhas, tokens, chaves ou dados pessoais versionados.
+- [ ] Não há senhas, tokens, chaves ou dados pessoais versionados. *(O `src/.env` saiu do repositório na Sprint 8, mas as chaves antigas seguem no histórico: gerar chaves novas no Supabase, T-11.)*
 - [ ] Links e imagens da documentação estão funcionando.
 
 ## Artefatos
 
-- [ ] Visão geral atualizada.
-- [ ] Product Backlog com situação final dos itens.
-- [ ] Requisitos atendidos, parciais e não atendidos identificados.
-- [ ] Modelos compatíveis com a implementação.
-- [ ] Decisões de projeto registradas.
-- [ ] Padrões de projeto relacionados a código real.
-- [ ] Arquitetura compatível com os diretórios e componentes existentes.
-- [ ] Plano e evidências de testes completos.
-- [ ] Matriz de rastreabilidade atualizada.
+- [x] Visão geral atualizada.
+- [x] Product Backlog com situação final dos itens.
+- [x] Requisitos atendidos, parciais e não atendidos identificados.
+- [x] Modelos compatíveis com a implementação.
+- [x] Decisões de projeto registradas.
+- [x] Padrões de projeto relacionados a código real.
+- [x] Arquitetura compatível com os diretórios e componentes existentes.
+- [x] Plano e evidências de testes completos.
+- [x] Matriz de rastreabilidade atualizada.
 - [ ] Uso de IA documentado.
-- [ ] Arquivos das oito sprints completos.
+- [x] Arquivos das oito sprints completos.
 
 ## Slides e vídeo
 
-- [ ] Slides colocados em `slides/`, preferencialmente também em PDF.
+- [x] Slides colocados em `docs/apresentacao/` (PDF e fonte HTML), com indicação em `slides/README.md`.
 - [ ] Link do YouTube registrado no `README.md` e em `docs/entrega-final.md`.
 - [ ] Vídeo público ou não listado e acessível sem solicitar permissão.
-- [ ] Duração máxima de 10 minutos.
+- [ ] Duração entre 7 e 10 minutos.
 - [ ] Pelo menos um aluno aparece no vídeo.
 - [ ] A tela e os textos compartilhados estão legíveis.
 - [ ] A apresentação começa mostrando a documentação e o repositório.

@@ -82,10 +82,10 @@ npm test
 | Tipo de evidência | Link | O que comprova |
 |---|---|---|
 | Issue | [`#1`](https://github.com/pstehling/tp-eng-software/issues/1) a [`#10`](https://github.com/pstehling/tp-eng-software/issues/10) | As 10 histórias do backlog, com critério de aceitação vinculado a cada RF/RNF formalizado nesta sprint. |
-| Pull Request | `https://github.com/pstehling/tp-eng-software/pulls` | — |
-| Commit | `https://github.com/pstehling/tp-eng-software/commits/main/ `docs/requisitos/requisitos.md`]` | Criação do artefato central da sprint. |
+| Pull Request | [#14](https://github.com/pstehling/tp-eng-software/pull/14) | Integração da documentação das Sprints 1 e 2 (branch `branch-sp12-base`) |
+| Commit | [`badccb4`](https://github.com/pstehling/tp-eng-software/commit/badccb4), [`b5c6a48`](https://github.com/pstehling/tp-eng-software/commit/b5c6a48), [`3536dc2`](https://github.com/pstehling/tp-eng-software/commit/3536dc2) | Preenchimento das Sprints 1 e 2, do backlog e da ata; atualização de `docs/requisitos/requisitos.md` |
 | Código/arquivo | `docs/requisitos/requisitos.md` | Requisitos funcionais, não funcionais, regras de negócio e histórias de usuário. |
-| Teste/captura/relatório | `[PREENCHER quando houver fluxo prioritário implementado — ver pendência da seção 4]` | — |
+| Teste/captura/relatório | — | Não houve teste do fluxo prioritário nesta sprint. O fluxo de autenticação entrou pelo [PR #15](https://github.com/pstehling/tp-eng-software/pull/15) e ganhou testes automatizados na Sprint 3 ([`tests/auth.test.js`](https://github.com/pstehling/tp-eng-software/blob/sprint-03/tests/auth.test.js)). |
 
 ### Rastreabilidade resumida
 
@@ -101,7 +101,7 @@ A partir desta sprint, a matriz completa deve ser consolidada em `docs/rastreabi
 - **Critérios atendidos:** Todos os itens do checklist da seção 3.
 - **Itens não concluídos:** Ver seção 8 (Retrospectiva e próxima sprint).
 - **Motivo das pendências:** Ver seção 8 (Retrospectiva e próxima sprint).
-- **Feedback recebido e ajustes:** `[PREENCHER após a revisão/correção desta sprint]`
+- **Feedback recebido e ajustes:** não há feedback do professor registrado no repositório (campo revisado na consolidação final, 29/11/2026).
 
 ## 8. Retrospectiva e próxima sprint
 
