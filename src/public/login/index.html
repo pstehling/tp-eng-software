@@ -2,26 +2,40 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Login da Plataforma</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While(estuda) - Entrar</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    
-    <form id="form-login">
-        <h2>Acesse sua conta</h2>
-        <div id="mensagem-erro" style="color: red; display: none;"></div>
-        
-        <!-- O type="email" e required barram formatos inválidos automaticamente -->
-        <input type="email" id="email" placeholder="E-mail" required>
-        <input type="password" id="senha" placeholder="Senha" required>
-        
-        <button type="submit" id="btn-entrar">Entrar</button>
-        
-        <div style="margin-top: 15px;">
-            <a href="/recuperar-senha/index.html">Esqueci minha senha</a><br><br>
-            <span>Não tem conta? </span><a href="/cadastro/index.html">Cadastre-se</a>
-        </div>
-    </form>
+<body class="pagina-conta">
+    <header>
+        <nav aria-label="Navegação principal">
+            <a href="/index.html" class="logo">While(estuda)</a>
+        </nav>
+    </header>
 
+    <main>
+        <form id="form-login">
+            <h1>Acesse sua conta</h1>
+            <div id="mensagem-erro" class="mensagem mensagem-erro" role="alert" style="display: none;"></div>
+
+            <!-- O type="email" e required barram formatos inválidos automaticamente -->
+            <label>E-mail
+                <input type="email" id="email" placeholder="E-mail" autocomplete="email" required>
+            </label>
+            <label>Senha
+                <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
+            </label>
+
+            <button type="submit" id="btn-entrar">Entrar</button>
+
+            <div style="margin-top: 15px;">
+                <a href="/recuperar-senha/index.html">Esqueci minha senha</a><br><br>
+                <span>Não tem conta? </span><a href="/cadastro/index.html">Cadastre-se</a>
+            </div>
+        </form>
+    </main>
+
+    <script src="/js/sessao.js"></script>
     <script src="./script.js"></script>
 </body>
 </html>
