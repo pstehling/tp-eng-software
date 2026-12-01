@@ -12,7 +12,7 @@
 | Professor | Prof. Johnatan Oliveira |
 | Link do GitHub Project | [`https://github.com/users/pstehling/projects/2`](https://github.com/users/pstehling/projects/2) |
 | Link da aplicação publicada | Não publicada — a aplicação roda localmente (seção 7). A publicação no Render (DA-08, T-10) não foi feita. |
-| Link do vídeo final | Pendente: será colado aqui depois do envio ao YouTube (ver `docs/entrega-final.md`) |
+| Link do vídeo final | https://youtu.be/q08_Gswv7Js |
 
 ### Integrantes
 
